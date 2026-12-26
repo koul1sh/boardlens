@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="BoardLens">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="8" x2="116" y2="124" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B2A22"/>
+      <stop offset="1" stop-color="#0A110E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="26" y1="22" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DBFF8A"/>
+      <stop offset="1" stop-color="#9BDB4A"/>
+    </linearGradient>
+    <clipPath id="lens">
+      <circle cx="55" cy="55" r="31"/>
+    </clipPath>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="28.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5"/>
+  <g clip-path="url(#lens)">
+    <rect x="24" y="24" width="62" height="62" fill="#DDF6A4"/>
+    <g fill="#17241D">
+      <rect x="24" y="24" width="15.5" height="15.5"/>
+      <rect x="55" y="24" width="15.5" height="15.5"/>
+      <rect x="39.5" y="39.5" width="15.5" height="15.5"/>
+      <rect x="70.5" y="39.5" width="15.5" height="15.5"/>
+      <rect x="24" y="55" width="15.5" height="15.5"/>
+      <rect x="55" y="55" width="15.5" height="15.5"/>
+      <rect x="39.5" y="70.5" width="15.5" height="15.5"/>
+      <rect x="70.5" y="70.5" width="15.5" height="15.5"/>
+    </g>
+  </g>
+  <circle cx="55" cy="55" r="35.5" fill="none" stroke="url(#accent)" stroke-width="9"/>
+  <path d="M81 81 L105 105" stroke="url(#accent)" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="98" cy="30" r="5" fill="#F5B84B"/>
+</svg>

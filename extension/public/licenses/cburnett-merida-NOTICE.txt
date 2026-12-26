@@ -1,0 +1,21 @@
+Third-party piece artwork bundled with BoardLens
+================================================
+
+Chessnut — extension/src/assets/pieces/chessnut/*.svg
+  Author: Alexis Luengas (https://github.com/LexLuengas/chessnut-pieces)
+  Source: https://github.com/lichess-org/lila/tree/master/public/piece/chessnut
+  License: Apache License 2.0 — see chessnut-APACHE-2.0.txt
+
+Cburnett — extension/src/assets/pieces/cburnett/*.svg
+  Author: Colin M.L. Burnett (https://en.wikipedia.org/wiki/User:Cburnett)
+  Source: https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
+  License: GNU General Public License v2 or later — see GPL-2.0.txt
+
+Merida — extension/src/assets/pieces/merida/*.svg
+  Author: Armando Hernandez Marroquin
+  Source: https://github.com/lichess-org/lila/tree/master/public/piece/merida
+  License: GNU General Public License v2 or later — see GPL-2.0.txt
+
+The SVG files are shipped unmodified from the Lichess repository. Their
+licences apply to the artwork files; each licence text is included in this
+directory.

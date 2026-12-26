@@ -1,0 +1,56 @@
+{
+  "name": "boardlens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BoardLens — turn any chess position on the web into a playable game.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:pages && npm run build:scripts && npm run verify:bundle",
+    "build:pages": "vite build",
+    "build:scripts": "node scripts/build-scripts.mjs",
+    "verify:bundle": "node scripts/verify-bundle.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:vision": "tsx scripts/vision-matrix.mts",
+    "test:e2e": "npm run build && playwright test",
+    "setup:e2e-deps": "node scripts/setup-playwright-deps.mjs",
+    "fixtures": "tsx scripts/generate-fixtures.mts",
+    "serve:dist": "node scripts/serve-dist.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "zip": "node scripts/package-extension.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "chess.js": "^1.4.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/chrome": "^0.1.38",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "onnxruntime-web": "1.31.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
