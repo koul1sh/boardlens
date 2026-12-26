@@ -114,14 +114,19 @@ Complete the Limited Use certification: user data is **not** sold, not transferr
 
 ### Privacy policy URL (required)
 
-The policy text is in `docs/PRIVACY.md`. **The URL must be publicly reachable** — please note:
+A ready-to-host, self-contained page is at **`store/privacy-policy.html`** (no external fonts, scripts or
+trackers; verified to make zero network requests). Host it anywhere public and paste the URL into the
+dashboard. Options:
 
-- GitHub repo `koul1sh/boardlens` is currently **private**, so `https://github.com/koul1sh/boardlens/blob/main/docs/PRIVACY.md` returns 404 until the repo is made public.
-- Options:
-  1. Make the repository public → use `https://github.com/koul1sh/boardlens/blob/main/docs/PRIVACY.md`.
-  2. Or host `docs/PRIVACY.md` as a page (e.g. GitHub Pages from `/docs`, or a Gist) and paste that URL.
-- `npm run store:assets` (after UI changes) regenerates `store/screenshots/*.png` and `store/promo-440x280.png` from the real built extension.
-- Before shipping, read `docs/PRIVACY.md` once more against the store disclosures — they currently match.
+1. **GitHub Pages from this repo** — *Settings → Pages → Deploy from a branch → `main` / `/ (root)`*, then use
+   `https://koul1sh.github.io/boardlens/store/privacy-policy.html` (requires the repo to be public).
+2. **GitHub Pages from `/docs`** — copy the file to `docs/privacy-policy.html`, deploy from `main` / `/docs`, use
+   `https://koul1sh.github.io/boardlens/privacy-policy.html`.
+3. **Any static host** (Netlify Drop, Cloudflare Pages, S3, your own domain) — upload the single file, or rename it
+   to `index.html` to serve it at the site root.
+
+The URL must open in a private/incognito window without a login. The page content mirrors `docs/PRIVACY.md`,
+which remains the authoritative source — update both together.
 
 ### Permission justifications
 

@@ -2,6 +2,8 @@
 
 BoardLens is designed to work without collecting anything. This page explains exactly what stays on your device, what is stored and where, and what leaves the browser only when you ask it to.
 
+> A self-contained, hostable copy of this policy for the Chrome Web Store is at [`store/privacy-policy.html`](../store/privacy-policy.html) — no external fonts, scripts or trackers. Host it at a public URL and paste that URL into the store's *Privacy policy URL* field.
+
 ## Summary
 
 - **No data is sent to the developer.** There is no BoardLens backend, no account, no analytics, no crash reporting and no telemetry.
