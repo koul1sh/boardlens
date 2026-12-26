@@ -50,12 +50,12 @@ test.describe('workspace', () => {
 
     // Piece style selector: switching sets changes the rendered artwork and persists.
     const pieceSet = page.getByLabel('Piece set');
-    await expect(pieceSet).toHaveValue('chessnut');
-    const chessnutSrc = await square(page, 'e1').locator('img').getAttribute('src');
+    await expect(pieceSet).toHaveValue('cburnett');
+    const cburnettSrc = await square(page, 'e1').locator('img').getAttribute('src');
     await pieceSet.selectOption('merida');
-    await expect(square(page, 'e1').locator('img')).not.toHaveAttribute('src', chessnutSrc!);
+    await expect(square(page, 'e1').locator('img')).not.toHaveAttribute('src', cburnettSrc!);
     const meridaSrc = await square(page, 'e1').locator('img').getAttribute('src');
-    await pieceSet.selectOption('cburnett');
+    await pieceSet.selectOption('chessnut');
     await expect(square(page, 'e1').locator('img')).not.toHaveAttribute('src', meridaSrc!);
     await pieceSet.selectOption('merida');
     await expect

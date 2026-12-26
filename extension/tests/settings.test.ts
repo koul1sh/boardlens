@@ -4,17 +4,17 @@ import { DEFAULT_SETTINGS } from '../src/shared/types';
 import { PIECE_IMAGES_BY_SET, PIECE_SETS, pieceImagesFor } from '../src/components/pieces';
 
 describe('settings sanitization', () => {
-  it('defaults to the Chessnut piece set', () => {
-    expect(DEFAULT_SETTINGS.pieceSet).toBe('chessnut');
-    expect(sanitizeSettings(undefined).pieceSet).toBe('chessnut');
+  it('defaults to the Cburnett piece set', () => {
+    expect(DEFAULT_SETTINGS.pieceSet).toBe('cburnett');
+    expect(sanitizeSettings(undefined).pieceSet).toBe('cburnett');
   });
 
   it('keeps every bundled piece set and drops unknown values', () => {
     for (const set of PIECE_SETS) {
       expect(sanitizeSettings({ pieceSet: set.id }).pieceSet).toBe(set.id);
     }
-    expect(sanitizeSettings({ pieceSet: 'not-a-set' }).pieceSet).toBe('chessnut');
-    expect(sanitizeSettings({ pieceSet: 3 }).pieceSet).toBe('chessnut');
+    expect(sanitizeSettings({ pieceSet: 'not-a-set' }).pieceSet).toBe('cburnett');
+    expect(sanitizeSettings({ pieceSet: 3 }).pieceSet).toBe('cburnett');
   });
 });
 
@@ -33,9 +33,9 @@ describe('bundled piece sets', () => {
     expect(PIECE_IMAGES_BY_SET.merida.K).not.toBe(PIECE_IMAGES_BY_SET.chessnut.K);
   });
 
-  it('falls back to Chessnut for undefined or unknown set ids', () => {
-    expect(pieceImagesFor(undefined)).toBe(PIECE_IMAGES_BY_SET.chessnut);
-    expect(pieceImagesFor('chessnut')).toBe(PIECE_IMAGES_BY_SET.chessnut);
+  it('falls back to Cburnett for undefined or unknown set ids', () => {
+    expect(pieceImagesFor(undefined)).toBe(PIECE_IMAGES_BY_SET.cburnett);
+    expect(pieceImagesFor('cburnett')).toBe(PIECE_IMAGES_BY_SET.cburnett);
     expect(pieceImagesFor('merida')).toBe(PIECE_IMAGES_BY_SET.merida);
   });
 });

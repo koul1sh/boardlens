@@ -182,7 +182,7 @@ export const DEFAULT_SETTINGS: Settings = {
   defaultPlatform: 'lichess',
   difficulty: 'club',
   playerColor: 'w',
-  pieceSet: 'chessnut',
+  pieceSet: 'cburnett',
 };
 
 export interface LastSession {

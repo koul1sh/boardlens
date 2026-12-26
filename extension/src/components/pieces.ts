@@ -45,10 +45,10 @@ function buildPieceImagesBySet(): Record<PieceSet, Record<PieceCode, string>> {
 export const PIECE_IMAGES_BY_SET: Record<PieceSet, Record<PieceCode, string>> = buildPieceImagesBySet();
 
 /** Default set, kept as a named export for callers that do not deal with settings. */
-export const PIECE_IMAGES: Record<PieceCode, string> = PIECE_IMAGES_BY_SET.chessnut;
+export const PIECE_IMAGES: Record<PieceCode, string> = PIECE_IMAGES_BY_SET.cburnett;
 
 export function pieceImagesFor(set: PieceSet | undefined): Record<PieceCode, string> {
-  return (set && PIECE_IMAGES_BY_SET[set]) || PIECE_IMAGES_BY_SET.chessnut;
+  return (set && PIECE_IMAGES_BY_SET[set]) || PIECE_IMAGES_BY_SET.cburnett;
 }
 
 export const PIECE_NAMES: Record<PieceCode, string> = {

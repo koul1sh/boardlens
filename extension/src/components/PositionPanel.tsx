@@ -75,7 +75,7 @@ function OrientationOption({
   );
 }
 
-export function PositionPanel({ state, dispatch, threshold, pieceSet = 'chessnut' }: PositionPanelProps) {
+export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett' }: PositionPanelProps) {
   const pieceImages = pieceImagesFor(pieceSet);
   const validation = useMemo(() => validatePosition(state.position), [state.position]);
   const board = selectBoardById(state, state.selectedBoardId);

@@ -155,20 +155,24 @@ describe('ChessBoard', () => {
     expect(screen.getByRole('button', { name: 'a8 Black rook' })).toBeInTheDocument();
   });
 
-  it('renders the selected piece set and keeps the default when none is given', () => {
+  it('renders the selected piece set and defaults to Cburnett when none is given', () => {
     const { container, rerender } = render(<ChessBoard board={board} />);
     const defaultSrc = container.querySelector('[data-square="e1"] img')?.getAttribute('src');
     expect(defaultSrc).toBeTruthy();
+
+    rerender(<ChessBoard board={board} pieceSet="cburnett" />);
+    const cburnettSrc = container.querySelector('[data-square="e1"] img')?.getAttribute('src');
+    expect(cburnettSrc).toBe(defaultSrc);
 
     rerender(<ChessBoard board={board} pieceSet="merida" />);
     const meridaSrc = container.querySelector('[data-square="e1"] img')?.getAttribute('src');
     expect(meridaSrc).toBeTruthy();
     expect(meridaSrc).not.toBe(defaultSrc);
 
-    rerender(<ChessBoard board={board} pieceSet="cburnett" />);
-    const cburnettSrc = container.querySelector('[data-square="e1"] img')?.getAttribute('src');
-    expect(cburnettSrc).not.toBe(meridaSrc);
-    expect(cburnettSrc).not.toBe(defaultSrc);
+    rerender(<ChessBoard board={board} pieceSet="chessnut" />);
+    const chessnutSrc = container.querySelector('[data-square="e1"] img')?.getAttribute('src');
+    expect(chessnutSrc).not.toBe(meridaSrc);
+    expect(chessnutSrc).not.toBe(defaultSrc);
   });
 
   it('marks selection, targets, check and low-confidence squares', () => {

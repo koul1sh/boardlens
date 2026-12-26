@@ -84,7 +84,7 @@ export function ChessBoard({
   hintMove = null,
   onSquareClick,
   ariaLabel = 'Chess board',
-  pieceSet = 'chessnut',
+  pieceSet = 'cburnett',
 }: ChessBoardProps) {
   const pieceImages = pieceImagesFor(pieceSet);
   const squares: Array<{ index: number; piece: PieceCode | null; square: string; row: number; col: number; light: boolean }> = [];

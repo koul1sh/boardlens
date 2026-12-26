@@ -50,7 +50,7 @@ SEND IT ON
 • Chess.com: opens the exact position in analysis with a Play vs Computer option, and copies the FEN as a fallback.
 
 PIECE STYLES
-Switch between three bundled piece sets (Chessnut, Cburnett, Merida) from the workspace header.
+Switch between three bundled piece sets (Cburnett default, Chessnut, Merida) from the workspace header.
 
 BUILT PRIVATELY
 • No analytics, no telemetry, no remote code, no remote fonts.

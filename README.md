@@ -15,7 +15,7 @@ Capture → Detect → Review → Correct → Play → Open on Lichess / Chess.c
 - **Review before trusting** — per-square confidence, low-confidence flags, two orientation readings, multiple boards on one page, and a full editor (move, place, erase, flip, reset, clear, undo/redo, side to move, castling, en passant, clocks).
 - **Never silently accepts an illegal position** — every position is validated (kings, pawns, promotions, checks, castling rights, en passant) and `chess.js` must accept the FEN. Play and export are blocked with explicit messages until problems are fixed.
 - **Local Stockfish** — Stockfish 19 lite (single-threaded WASM) in a worker with five difficulty presets, live evaluation, best line, hint, takeback, rematch and PGN copy.
-- **Piece style** — switch between three bundled piece sets (Chessnut, Cburnett, Merida) from the workspace header; the choice is saved with your other settings.
+- **Piece style** — switch between three bundled piece sets (Cburnett default, Chessnut, Merida) from the workspace header; the choice is saved with your other settings.
 - **Exact hand-off** — Lichess gets the exact position via its `/analysis/standard/<FEN>` URL. Chess.com opens the exact position via `/analysis?fen=<encoded FEN>&flip=false`, where its Play vs Computer option is available; BoardLens also copies the FEN and shows the *Load FEN* fallback in case the link format changes.
 
 ## Quick start
@@ -38,7 +38,7 @@ For UI iteration with hot reload, run `npm run dev` and open the Vite URL (`work
 ## Using BoardLens
 
 1. **Open the popup** on any page and choose *Capture visible tab*, *Pick board*, *Select region*, *Upload an image* (or press Ctrl+V to paste a screenshot). *Open workspace* opens the full editor tab directly.
-2. **Review the position.** Use the **Piece set** selector in the header to change the piece artwork (Chessnut, Cburnett or Merida) at any time. The default reading assumes White is at the bottom. If the diagram is shown from Black's side, click **Black at bottom** — the board is re-read and edits reset. If the whole image was upside down, BoardLens detects the inverted glyphs, rotates it 180° and says so. When more than one board is found, thumbnails let you switch between them.
+2. **Review the position.** Use the **Piece set** selector in the header to change the piece artwork (Cburnett default, Chessnut or Merida) at any time. The default reading assumes White is at the bottom. If the diagram is shown from Black's side, click **Black at bottom** — the board is re-read and edits reset. If the whole image was upside down, BoardLens detects the inverted glyphs, rotates it 180° and says so. When more than one board is found, thumbnails let you switch between them.
 3. **Correct anything.** Use *Move*, *Place* (pick a piece from the palette, then a square) or *Erase*; click a square to inspect its prediction. The **Position** tab holds side to move, castling rights, en passant and clocks. The **FEN** tab loads any legal FEN and explains why an illegal one is rejected.
 4. **Play Stockfish.** Pick your colour and *Play vs Stockfish*. Click a piece, then its destination; the engine replies automatically. *Hint* asks for a best move for you.
 5. **Send it on.** The **Send to** tab builds the Lichess link or the Chess.com hand-off, and always offers *Copy FEN*.
