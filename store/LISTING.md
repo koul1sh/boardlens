@@ -62,10 +62,16 @@ BUILT PRIVATELY
 
 **Tools** (alternatively: *Productivity*). Language: English. Pricing: Free.
 
-### Single-purpose statement (required)
+### Single-purpose statement (required — paste into *Privacy practices → Single purpose*)
 
 ```
-BoardLens has one purpose: let the user extract a chess position from an image, screenshot, video frame or webpage, review and correct it, and then play it locally against Stockfish or open the exact position on Lichess or Chess.com.
+BoardLens has a single purpose: to turn a chess position shown in an image, screenshot, video frame or webpage into a playable chess position. It captures or accepts an image, reads the board locally on the user's device, lets the user review and correct the recognized position, and then either plays that position against the bundled Stockfish engine or opens the exact position in the user's chosen analysis site (Lichess or Chess.com).
+```
+
+Shorter variant if the field is tight:
+
+```
+BoardLens has one purpose: to extract a chess position from an image, screenshot, video frame or webpage, let the user review and correct it, and make it playable against the local Stockfish engine or on Lichess/Chess.com.
 ```
 
 ### Screenshot captions (1280×800 PNG, in `store/screenshots/`)
