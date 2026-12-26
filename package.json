@@ -20,7 +20,10 @@
     "fixtures": "tsx scripts/generate-fixtures.mts",
     "serve:dist": "node scripts/serve-dist.mjs",
     "icons": "node scripts/generate-icons.mjs",
-    "zip": "node scripts/package-extension.mjs"
+    "zip": "node scripts/package-extension.mjs",
+    "store:screenshots": "node scripts/store-screenshots.mjs",
+    "store:promo": "node scripts/store-promo.mjs",
+    "store:assets": "npm run build && npm run store:screenshots && npm run store:promo"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^6.0.0",

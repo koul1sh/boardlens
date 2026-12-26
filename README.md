@@ -59,6 +59,7 @@ Static images do not record side to move, castling history, en passant or clocks
 | `npm run fixtures` | Regenerates the deterministic e2e fixture PNGs in `e2e/fixtures` |
 | `npm run verify:bundle` | Checks manifest references, CSP, worker format, no OpenCV.js, no remote code; prints sizes |
 | `npm run zip` | Packages `dist/` into `artifacts/boardlens-0.1.0.zip` |
+| `npm run store:assets` | Builds, then regenerates `store/screenshots/*.png` (1280×800) and `store/promo-440x280.png` from the real extension |
 | `npm run serve:dist` | Serves `dist/` on `http://127.0.0.1:4173` for debugging outside the extension |
 
 ### End-to-end tests
@@ -97,6 +98,7 @@ See [docs/PRIVACY.md](docs/PRIVACY.md) for the full statement.
 - [docs/RECOGNITION.md](docs/RECOGNITION.md) — vision pipeline, pure-JS computer vision, orientation handling, accuracy matrix and e2e results, limitations
 - [docs/PLATFORM_INTEGRATION.md](docs/PLATFORM_INTEGRATION.md) — Lichess and Chess.com URL formats, clipboard fallback and rationale
 - [docs/PRIVACY.md](docs/PRIVACY.md) — data handling and permission justifications
+- [store/LISTING.md](store/LISTING.md) — Chrome Web Store listing copy, permission justifications, privacy-practices answers and submission checklist
 - [docs/RISKS.md](docs/RISKS.md) — risk register and mitigations
 - [docs/MILESTONES.md](docs/MILESTONES.md) — what was built and verified per milestone
 - [models/README.md](models/README.md), [engine/README.md](engine/README.md) — model card, provenance and checksums
