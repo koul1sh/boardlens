@@ -99,6 +99,7 @@ See [docs/PRIVACY.md](docs/PRIVACY.md) for the full statement.
 - [docs/PLATFORM_INTEGRATION.md](docs/PLATFORM_INTEGRATION.md) — Lichess and Chess.com URL formats, clipboard fallback and rationale
 - [docs/PRIVACY.md](docs/PRIVACY.md) — data handling and permission justifications
 - [store/LISTING.md](store/LISTING.md) — Chrome Web Store listing copy, permission justifications, privacy-practices answers and submission checklist
+- [store/PERMISSIONS.md](store/PERMISSIONS.md) — permission inventory generated from `manifest.json`: API-level usage, storage keys and paste-ready justifications
 - [docs/RISKS.md](docs/RISKS.md) — risk register and mitigations
 - [docs/MILESTONES.md](docs/MILESTONES.md) — what was built and verified per milestone
 - [models/README.md](models/README.md), [engine/README.md](engine/README.md) — model card, provenance and checksums

@@ -125,7 +125,9 @@ The policy text is in `docs/PRIVACY.md`. **The URL must be publicly reachable** 
 | `scripting` | Injects the temporary picker/region-selection script (`content.js`) into the active tab only when the user clicks "Pick board" or "Select region". The script reports DOM element rectangles and labels and draws an overlay; it never reads page pixels and is removed when the selection finishes or is cancelled. |
 | `tabs` | Used to identify the active tab the user chose to capture, to read its URL/title as the capture label, to open/focus the extension's own workspace tab, and to open the Lichess/Chess.com analysis page the user explicitly requested. Browsing history is not read or stored. |
 | `storage` | Stores up to three recent captures in `chrome.storage.session` (in-memory, cleared when the browser closes) and the user's settings (theme, piece set, engine difficulty, preferred colour, thresholds, default export platform) in `chrome.storage.local`. Local only. |
-| `clipboardWrite` | Copies the FEN or PGN to the clipboard when the user clicks a Copy button, and as the documented fallback when opening Chess.com analysis. |
+| `clipboardWrite` | Copies the FEN or PGN to the clipboard when the user clicks a Copy button, and as the documented fallback when opening Chess.com analysis. The extension never reads the clipboard on its own; Ctrl+V pastes are handled as user paste events. |
+
+Full API-level inventory, storage keys and re-verification commands: [`store/PERMISSIONS.md`](PERMISSIONS.md).
 
 ### Remote code
 
