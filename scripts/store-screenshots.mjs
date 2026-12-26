@@ -45,6 +45,10 @@ try {
   await page.locator('input[type="file"]').setInputFiles(resolve(fixtures, 'classic-board.png'));
   await page.getByRole('heading', { name: 'Review the position' }).waitFor({ timeout: 120_000 });
   await page.getByTestId('fen-bar').waitFor();
+
+  // Store screenshots use Cburnett rather than the default Chessnut artwork.
+  await page.getByLabel('Piece set').selectOption('cburnett');
+  await page.waitForTimeout(300);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(700);
 
