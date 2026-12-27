@@ -1,6 +1,6 @@
 {
   "name": "boardlens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "BoardLens — turn any chess position on the web into a playable game.",
   "type": "module",

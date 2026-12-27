@@ -490,7 +490,7 @@ export default function App() {
               Turn any chess position into a playable game.
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-              Drop in a screenshot, a diagram, or a paused YouTube frame. BoardLens finds the board, reads all 64 squares on your
+              Drop in a screenshot, a diagram, or a paused YouTube frame. Premove finds the board, reads all 64 squares on your
               device, and lets you fix anything before playing Stockfish or sending the FEN to Lichess or Chess.com.
             </p>
 
@@ -566,7 +566,7 @@ export default function App() {
                 Capture straight from a page
               </h2>
               <p className="mt-2.5 text-xs leading-relaxed text-pine-ink/90">
-                Open the BoardLens toolbar popup on a YouTube video, an online game or an article. Capture the visible tab, pick a
+                Open the Premove toolbar popup on a YouTube video, an online game or an article. Capture the visible tab, pick a
                 board on the page, or drag a region — it opens here automatically.
               </p>
             </div>
@@ -1109,7 +1109,7 @@ export default function App() {
         <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center gap-3 px-4 sm:px-6">
           <BrandMark className="h-9 w-9" />
           <div className="flex items-baseline gap-2.5 leading-tight">
-            <p className="display-title text-2xl tracking-wide text-ink">BoardLens</p>
+            <p className="display-title text-2xl tracking-wide text-ink">Premove</p>
             <p className="hidden text-xs font-semibold text-muted sm:block">Any board, playable.</p>
           </div>
           {stageChip && <div className="ml-2">{stageChip}</div>}
@@ -1154,7 +1154,7 @@ export default function App() {
             <Lock className="h-3 w-3 text-pine" aria-hidden="true" />
             Images, recognition and engine analysis stay on this device.
           </span>
-          <span>BoardLens 0.1.0 · Stockfish 19 (GPLv3) · ChessTal classifier (MIT)</span>
+          <span>Premove 0.2.0 · Stockfish 19 (GPLv3) · ChessTal classifier (MIT)</span>
         </div>
       </footer>
     </div>

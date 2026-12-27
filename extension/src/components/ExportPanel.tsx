@@ -100,7 +100,7 @@ export function ExportPanel({ fen, valid, platform, onPlatformChange, copied, on
 
       <p className="flex gap-1.5 text-[11px] leading-relaxed text-muted">
         <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pine" aria-hidden="true" />
-        BoardLens only sends the FEN text when you click an open button. Nothing is uploaded automatically.
+        Premove only sends the FEN text when you click an open button. Nothing is uploaded automatically.
       </p>
     </div>
   );

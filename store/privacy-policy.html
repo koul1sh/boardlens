@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BoardLens — Privacy Policy</title>
-  <meta name="description" content="BoardLens privacy policy: no data collection, on-device recognition, local storage only." />
+  <title>Premove — Privacy Policy</title>
+  <meta name="description" content="Premove privacy policy: no data collection, on-device recognition, local storage only." />
   <style>
     :root {
       color-scheme: light dark;
@@ -123,21 +123,21 @@
           <line x1="78" y1="78" x2="106" y2="106" stroke="#B2E85A" stroke-width="10" stroke-linecap="round"/>
         </svg>
       </span>
-      <span class="brand">BoardLens <small>Any board, playable.</small></span>
+      <span class="brand">Premove <small>Any board, playable.</small></span>
     </header>
 
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: 26 December 2026 · Applies to BoardLens for Chrome, version 0.1.0 and later</p>
+    <p class="meta">Effective date: 26 December 2026 · Applies to Premove for Chrome, version 0.1.0 and later</p>
 
     <p>
-      BoardLens is a local-first Chrome extension that turns a chess position shown in an image, screenshot,
+      Premove is a local-first Chrome extension that turns a chess position shown in an image, screenshot,
       video frame or webpage into an editable, playable chess position. This policy explains exactly what
       stays on your device, what is stored and where, and what leaves the browser only when you ask it to.
     </p>
 
     <div class="summary">
       <ul>
-        <li><strong>No data is sent to the developer.</strong> There is no BoardLens backend, no account, no analytics, no crash reporting and no telemetry.</li>
+        <li><strong>No data is sent to the developer.</strong> There is no Premove backend, no account, no analytics, no crash reporting and no telemetry.</li>
         <li><strong>Images are processed on your device.</strong> Recognition runs in a packaged WebAssembly/ONNX worker inside the extension. Captured and uploaded images never leave the browser.</li>
         <li><strong>No remote code.</strong> All scripts, the recognition model, the ONNX runtime and the Stockfish engine are bundled in the extension package. Nothing is fetched from a CDN. The extension's content security policy allows <code>'self'</code> and <code>'wasm-unsafe-eval'</code> only (no <code>'unsafe-eval'</code>, no remote origins).</li>
         <li><strong>Network access happens only when you open a destination.</strong> The extension opens Lichess or Chess.com in a new tab only when you click an open button in the <em>Send to</em> panel. The FEN is sent only as part of the analysis URL of the tab you explicitly open; it is also copied locally to your clipboard.</li>
@@ -193,7 +193,7 @@
       <li><code>chrome.storage.session</code> is in-memory browser-session storage: it is not written to disk and is cleared when the browser closes. Captures are never sent over the network.</li>
       <li>Uploaded or pasted images are normalized in the popup page and stored as a capture in the same session store before the workspace opens.</li>
       <li>Settings fall back to <code>localStorage</code> when <code>chrome.storage</code> is unavailable (for example when running the UI on the Vite dev server).</li>
-      <li>Clearing extension data in Chrome, or uninstalling BoardLens, removes everything above.</li>
+      <li>Clearing extension data in Chrome, or uninstalling Premove, removes everything above.</li>
     </ul>
 
     <h2 id="permissions">Permissions and why each is needed</h2>
@@ -206,7 +206,7 @@
           <tr>
             <td><code>activeTab</code></td>
             <td>Lets the popup screenshot the current tab (<code>chrome.tabs.captureVisibleTab</code>) and inject the picker into it</td>
-            <td>Only after you click the BoardLens toolbar icon and an action, for that tab</td>
+            <td>Only after you click the Premove toolbar icon and an action, for that tab</td>
           </tr>
           <tr>
             <td><code>scripting</code></td>
@@ -232,7 +232,7 @@
       </table>
     </div>
     <p>
-      BoardLens requests <strong>no host permissions</strong> (<code>&lt;all_urls&gt;</code>, <code>*://*.chess.com/*</code>, etc.),
+      Premove requests <strong>no host permissions</strong> (<code>&lt;all_urls&gt;</code>, <code>*://*.chess.com/*</code>, etc.),
       has <strong>no always-on content script</strong> (the manifest declares none; <code>content.js</code> is injected on demand),
       and exposes no <code>web_accessible_resources</code>.
     </p>
@@ -247,13 +247,13 @@
     <h2 id="third-parties">Third-party destinations</h2>
     <ul>
       <li><strong>Lichess</strong> — clicking <em>Open in Lichess analysis</em> opens <code>https://lichess.org/analysis/standard/&lt;FEN&gt;</code>. The FEN is part of the URL, so Lichess (and anything between you and it) can see it. Lichess's own privacy policy applies once you visit. <em>Copy FEN</em> lets you avoid opening the tab.</li>
-      <li><strong>Chess.com</strong> — clicking <em>Open in Chess.com analysis</em> copies the FEN to your clipboard and opens <code>https://www.chess.com/analysis?fen=&lt;encoded FEN&gt;&amp;flip=false</code> in a new tab. BoardLens does not interact with the Chess.com page. Chess.com's own privacy policy applies once you visit.</li>
+      <li><strong>Chess.com</strong> — clicking <em>Open in Chess.com analysis</em> copies the FEN to your clipboard and opens <code>https://www.chess.com/analysis?fen=&lt;encoded FEN&gt;&amp;flip=false</code> in a new tab. Premove does not interact with the Chess.com page. Chess.com's own privacy policy applies once you visit.</li>
       <li>No other third party is contacted by the extension at runtime. Fonts are bundled in the package, not loaded from Google Fonts. There are no analytics, advertising or tracking SDKs.</li>
     </ul>
 
     <h2 id="children">Children's privacy and sale of data</h2>
     <p>
-      BoardLens does not collect personal data from anyone, including children, and does not sell or share data
+      Premove does not collect personal data from anyone, including children, and does not sell or share data
       with third parties. There is nothing for the developer to sell.
     </p>
 
@@ -266,12 +266,12 @@
 
     <h2 id="contact">Contact</h2>
     <p>
-      Questions about this policy or BoardLens's data handling can be raised through the project's issue tracker at
+      Questions about this policy or Premove's data handling can be raised through the project's issue tracker at
       <a href="https://github.com/koul1sh/boardlens/issues" rel="noopener noreferrer">github.com/koul1sh/boardlens/issues</a>.
     </p>
 
     <footer>
-      BoardLens is free and open source software. This page is self-contained and loads no external resources,
+      Premove is free and open source software. This page is self-contained and loads no external resources,
       fonts, scripts or trackers.
     </footer>
   </div>

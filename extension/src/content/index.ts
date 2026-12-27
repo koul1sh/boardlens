@@ -149,7 +149,7 @@ function startPicker(initialMode: 'elements' | 'region'): void {
   brand.className = 'brand';
   const dot = document.createElement('span');
   dot.className = 'dot';
-  brand.append(dot, document.createTextNode('BoardLens'));
+  brand.append(dot, document.createTextNode('Premove'));
 
   const copy = document.createElement('div');
   copy.className = 'copy';
@@ -304,7 +304,7 @@ function startPicker(initialMode: 'elements' | 'region'): void {
       const response = (await chrome.runtime.sendMessage(messageToBackground)) as BackgroundResponse | undefined;
       if (response && response.ok === false) showErrorToast(response.error);
     } catch (error) {
-      showErrorToast(error instanceof Error ? error.message : 'BoardLens could not capture this selection.');
+      showErrorToast(error instanceof Error ? error.message : 'Premove could not capture this selection.');
     }
   };
 
