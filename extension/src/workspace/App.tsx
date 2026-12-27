@@ -394,6 +394,56 @@ export default function App() {
     [promotion, dispatch],
   );
 
+  const canDragPlaySquare = useCallback(
+    (index: number) => {
+      if (!game || game.status !== 'playing' || game.turn !== state.playerColor) return false;
+      return (legal[indexToSquare(index)]?.length ?? 0) > 0;
+    },
+    [game, state.playerColor, legal],
+  );
+
+  const onPlayDragStart = useCallback(
+    (index: number) => {
+      if (canDragPlaySquare(index)) setPlaySelected(index);
+    },
+    [canDragPlaySquare],
+  );
+
+  const onPlayPieceDrop = useCallback(
+    (fromIndex: number, toIndex: number | null) => {
+      if (!game || game.status !== 'playing' || game.turn !== state.playerColor) return;
+      if (toIndex === null || toIndex === fromIndex) {
+        setPlaySelected(null);
+        return;
+      }
+      const from = indexToSquare(fromIndex);
+      const to = indexToSquare(toIndex);
+      const options = (legal[from] ?? []).filter((move) => move.to === to);
+      if (options.length > 0) {
+        if (options.some((move) => move.promotion)) {
+          setPromotion({ from, to });
+          return;
+        }
+        dispatch({ type: 'PLAYER_MOVE', move: { from, to } });
+      }
+      setPlaySelected(null);
+    },
+    [game, state.playerColor, legal, dispatch],
+  );
+
+  const onReviewPieceDrop = useCallback(
+    (fromIndex: number, toIndex: number | null) => {
+      if (toIndex === null) {
+        dispatch({ type: 'PLACE_PIECE', index: fromIndex, piece: null });
+        return;
+      }
+      if (toIndex !== fromIndex) {
+        dispatch({ type: 'MOVE_PIECE', from: fromIndex, to: toIndex });
+      }
+    },
+    [dispatch],
+  );
+
   /* ---------------------------------------------------------------- */
   /* Actions                                                           */
   /* ---------------------------------------------------------------- */
@@ -647,6 +697,9 @@ export default function App() {
               selectedSquare={state.selectedSquare}
               lowConfidence={lowSet}
               onSquareClick={(index) => dispatch({ type: 'SQUARE_CLICK', index })}
+              canDragSquare={() => state.tool === 'move'}
+              onPieceDragStart={(index) => dispatch({ type: 'SELECT_SQUARE', index })}
+              onPieceDrop={onReviewPieceDrop}
               ariaLabel="Position editor board"
               pieceSet={settings.pieceSet}
             />
@@ -945,6 +998,9 @@ export default function App() {
                 checkSquare={checkSquare}
                 hintMove={engine.ui.hint}
                 onSquareClick={onPlaySquareClick}
+                canDragSquare={canDragPlaySquare}
+                onPieceDragStart={onPlayDragStart}
+                onPieceDrop={onPlayPieceDrop}
                 ariaLabel="Game board"
                 pieceSet={settings.pieceSet}
               />
