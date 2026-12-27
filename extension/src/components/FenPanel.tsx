@@ -17,8 +17,8 @@ export function FenPanel({ state, dispatch, copied, onCopyFen }: FenPanelProps) 
 
   return (
     <div className="flex flex-col gap-4">
-      <section className="flex flex-col gap-2">
-        <label htmlFor="fen-input" className="label">
+      <section className="flex flex-col gap-2.5">
+        <label htmlFor="fen-input" className="display-title text-2xl text-cobalt">
           Load a position from FEN
         </label>
         <textarea
@@ -38,7 +38,7 @@ export function FenPanel({ state, dispatch, copied, onCopyFen }: FenPanelProps) 
           }}
         />
         {state.fenError && (
-          <p role="alert" className="flex gap-1.5 rounded-lg border border-danger/30 bg-danger-soft px-3 py-2 text-xs font-semibold leading-relaxed text-danger">
+          <p role="alert" className="flex gap-1.5 border border-danger/40 bg-danger-soft px-3 py-2 text-xs font-semibold leading-relaxed text-danger">
             <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {state.fenError}
           </p>
@@ -62,15 +62,15 @@ export function FenPanel({ state, dispatch, copied, onCopyFen }: FenPanelProps) 
           </span>
         </div>
         <p className="flex gap-1.5 text-xs leading-relaxed text-muted">
-          <ClipboardPaste className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <ClipboardPaste className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pine" aria-hidden="true" />
           Only legal positions are accepted. A placement-only FEN is padded with White to move and no castling, en passant or
           clocks. A rejected FEN never changes the board.
         </p>
       </section>
 
-      <section className="flex flex-col gap-1.5">
+      <section className="flex flex-col gap-1.5 border-t border-line pt-4">
         <span className="label">Current position</span>
-        <code className="block break-all rounded-lg bg-surface-2 px-3 py-2 font-mono text-[11px] leading-relaxed text-ink">
+        <code className="block break-all border border-line bg-surface-2 px-3 py-2 font-mono text-[11px] leading-relaxed text-ink">
           {currentFen}
         </code>
       </section>

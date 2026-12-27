@@ -16,8 +16,8 @@ import type { PendingCapture, Settings } from '../shared/types';
 import { useSettings } from '../hooks/useSettings';
 import { useAppliedTheme } from '../hooks/useTheme';
 import { createCaptureId, saveCapture } from '../services/captureStore';
-import { assetUrl } from '../utils/asset';
 import { readImageFile } from '../utils/image';
+import { BauhausTileStrip, BrandMark } from '../components/BauhausBrand';
 
 function sendMessage<T>(message: PopupToBackground | { type: 'BOARDLENS_OPEN_WORKSPACE' }): Promise<T> {
   return new Promise<T>((resolve, reject) => {
@@ -184,93 +184,102 @@ export default function App() {
   const disabled = busy !== null;
 
   return (
-    <div className="w-[360px] bg-page text-ink">
+    <div className="w-[370px] bg-page text-ink">
       <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={onFileInput} tabIndex={-1} aria-hidden="true" />
 
-      <header className="flex items-center gap-2.5 px-4 pb-3 pt-4">
-        <img src={assetUrl('icons/logo.svg')} alt="" className="h-10 w-10 rounded-xl shadow-sm" aria-hidden="true" />
-        <div className="leading-tight">
-          <p className="text-base font-extrabold tracking-tight">BoardLens</p>
-          <p className="text-[11px] font-semibold text-muted">Any board, playable.</p>
+      <header className="flex items-center justify-between gap-2 px-5 pt-4 pb-2">
+        <div className="flex items-center gap-2.5">
+          <BrandMark className="h-8 w-8" />
+          <span className="display-title text-xl tracking-wide text-ink">BoardLens</span>
         </div>
-        <span className="chip ml-auto bg-accent/60 text-accent-ink">On-device</span>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm px-2.5"
+            onClick={cycleTheme}
+            aria-label={`Theme: ${settings.theme}. Click to change.`}
+            title={`Theme: ${settings.theme}`}
+          >
+            <ThemeIcon className="h-3.5 w-3.5" aria-hidden="true" />
+            {settings.theme === 'system' ? 'System' : settings.theme === 'light' ? 'Light' : 'Dark'}
+          </button>
+        </div>
       </header>
 
-      <div className="flex flex-col gap-2 px-4">
-        <button type="button" className="btn btn-primary w-full justify-start gap-3 py-3 text-left" disabled={disabled} onClick={() => void captureViewport()}>
-          <MonitorUp className="h-5 w-5 shrink-0" aria-hidden="true" />
-          <span className="flex min-w-0 flex-col">
-            <span className="text-sm font-extrabold">Capture visible tab</span>
-            <span className="text-[11px] font-medium leading-snug opacity-75">Screenshot this page and find the chessboard on it</span>
-          </span>
-        </button>
+      <div className="px-5 pt-3 pb-4 text-center">
+        <h1 className="display-title text-[2.5rem] text-lilac">
+          Any board.
+          <br />
+          Playable.
+        </h1>
+        <p className="mx-auto mt-2.5 max-w-[260px] text-xs font-medium leading-relaxed text-pine">
+          Capture any chessboard from your screen or upload a photo to analyze and play on-device.
+        </p>
 
-        <div className="grid grid-cols-2 gap-2">
-          <button type="button" className="btn btn-secondary justify-start gap-2" disabled={disabled} onClick={() => void startPicker('elements')}>
-            <MousePointerClick className="h-4 w-4 shrink-0 text-accent-strong" aria-hidden="true" />
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            className="btn btn-accent flex-1 py-2.5"
+            disabled={disabled}
+            onClick={() => void captureViewport()}
+          >
+            <MonitorUp className="h-4 w-4 shrink-0" aria-hidden="true" />
+            Capture visible tab
+          </button>
+          <button
+            type="button"
+            className="btn btn-kelly flex-1 py-2.5"
+            disabled={disabled}
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <ImagePlus className="h-4 w-4 shrink-0" aria-hidden="true" />
+            Upload an image
+          </button>
+        </div>
+
+        <div className="mt-2.5 grid grid-cols-2 gap-2">
+          <button type="button" className="btn btn-secondary btn-sm justify-center gap-1.5" disabled={disabled} onClick={() => void startPicker('elements')}>
+            <MousePointerClick className="h-3.5 w-3.5 shrink-0 text-cobalt" aria-hidden="true" />
             Pick board
           </button>
-          <button type="button" className="btn btn-secondary justify-start gap-2" disabled={disabled} onClick={() => void startPicker('region')}>
-            <Crop className="h-4 w-4 shrink-0 text-accent-strong" aria-hidden="true" />
+          <button type="button" className="btn btn-secondary btn-sm justify-center gap-1.5" disabled={disabled} onClick={() => void startPicker('region')}>
+            <Crop className="h-3.5 w-3.5 shrink-0 text-pine" aria-hidden="true" />
             Select region
           </button>
         </div>
-        <p className="text-[11px] leading-relaxed text-muted">
-          <strong className="font-bold text-ink">Pick board</strong> highlights board-like elements on the page — including
-          YouTube video frames. <strong className="font-bold text-ink">Select region</strong> lets you drag a box around
-          anything.
-        </p>
-      </div>
 
-      <div className="my-3 flex items-center gap-2 px-4">
-        <span className="h-px flex-1 bg-line" />
-        <span className="label">or use an image</span>
-        <span className="h-px flex-1 bg-line" />
-      </div>
-
-      <div className="flex flex-col gap-2 px-4">
-        <button type="button" className="btn btn-secondary w-full" disabled={disabled} onClick={() => fileInputRef.current?.click()}>
-          <ImagePlus className="h-4 w-4" aria-hidden="true" />
-          Upload an image
-        </button>
-        <p className="text-center text-[11px] text-muted">
-          …or press <span className="kbd">Ctrl</span> + <span className="kbd">V</span> to paste a screenshot
+        <p className="mt-3 text-[11px] text-muted">
+          Or press <span className="kbd">Ctrl</span> + <span className="kbd">V</span> to paste ·{' '}
+          <button
+            type="button"
+            className="font-bold text-ink underline decoration-line-strong underline-offset-2 hover:text-pine disabled:opacity-40"
+            disabled={disabled}
+            onClick={() => void openWorkspace()}
+          >
+            <Maximize2 className="mr-1 inline h-3 w-3 align-[-2px]" aria-hidden="true" />
+            Open workspace
+          </button>
         </p>
       </div>
 
       {(error || info || busy) && (
-        <div className="mt-3 px-4" aria-live="polite">
+        <div className="px-5 pb-3" aria-live="polite">
           {error && (
-            <p role="alert" className="flex items-start gap-2 rounded-xl border border-danger/30 bg-danger-soft px-3 py-2 text-xs font-semibold leading-relaxed text-danger">
+            <p role="alert" className="flex items-start gap-2 border border-danger/40 bg-danger-soft px-3 py-2 text-xs font-semibold leading-relaxed text-danger">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {error}
             </p>
           )}
           {!error && (busy || info) && (
-            <p className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2 text-xs font-semibold text-muted">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-accent-strong" aria-hidden="true" />
+            <p className="flex items-center gap-2 bg-surface-2 px-3 py-2 text-xs font-semibold text-muted">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-kelly" aria-hidden="true" />
               {busy ?? info}
             </p>
           )}
         </div>
       )}
 
-      <footer className="mt-3 flex items-center justify-between gap-2 border-t border-line px-4 py-2.5">
-        <button type="button" className="btn btn-ghost btn-sm" disabled={disabled} onClick={() => void openWorkspace()}>
-          <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-          Open workspace
-        </button>
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm"
-          onClick={cycleTheme}
-          aria-label={`Theme: ${settings.theme}. Click to change.`}
-          title={`Theme: ${settings.theme}`}
-        >
-          <ThemeIcon className="h-3.5 w-3.5" aria-hidden="true" />
-          {settings.theme === 'system' ? 'System' : settings.theme === 'light' ? 'Light' : 'Dark'}
-        </button>
-      </footer>
+      <BauhausTileStrip className="h-14" />
     </div>
   );
 }

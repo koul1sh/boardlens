@@ -63,7 +63,7 @@ function Arrow({ move, flipped, tone }: { move: ArrowMove; flipped: boolean; ton
   const leftY = baseY + ux * headHalf;
   const rightX = baseX + uy * headHalf;
   const rightY = baseY - ux * headHalf;
-  const color = tone === 'hint' ? 'rgb(47 130 255 / 0.82)' : 'rgb(180 232 95 / 0.75)';
+  const color = tone === 'hint' ? 'rgb(217 65 48 / 0.92)' : 'rgb(244 222 92 / 0.88)';
   return (
     <g>
       <line x1={startX} y1={startY} x2={baseX} y2={baseY} stroke={color} strokeWidth={0.14} strokeLinecap="round" />

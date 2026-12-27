@@ -51,8 +51,8 @@ function OrientationOption({
       onClick={onSelect}
       aria-pressed={active}
       className={[
-        'flex flex-col gap-1 rounded-xl border px-3 py-2.5 text-left transition-colors',
-        active ? 'border-transparent bg-brand text-on-brand shadow-sm' : 'border-line-strong bg-surface text-ink hover:bg-surface-2',
+        'flex flex-col gap-1 border-[1.5px] px-3 py-2.5 text-left transition-colors',
+        active ? 'border-brand bg-brand text-on-brand' : 'border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-2',
       ].join(' ')}
     >
       <span className="flex items-center gap-1.5 text-sm font-bold">
@@ -63,11 +63,7 @@ function OrientationOption({
         {Math.round(confidence * 100)}% avg. confidence · plausibility {plausibility}
       </span>
       {recommended && (
-        <span
-          className={`mt-0.5 w-fit rounded-full px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${
-            active ? 'bg-accent text-accent-ink' : 'bg-accent text-accent-ink'
-          }`}
-        >
+        <span className="mt-0.5 w-fit rounded-full bg-accent px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-accent-ink">
           Default
         </span>
       )}
@@ -87,65 +83,21 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
 
   return (
     <div className="flex flex-col gap-5">
-      {/* Orientation */}
-      {board && (
-        <section aria-labelledby="orientation-heading" className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-2">
-            <h3 id="orientation-heading" className="label">
-              Board orientation
-            </h3>
-            <span className={`chip ${state.orientationSource === 'auto' ? 'bg-surface-2 text-muted' : 'bg-warn-soft text-warn'}`}>
-              {state.orientationSource === 'auto' ? 'Default reading' : 'Chosen by you'}
-            </span>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            {(['white', 'black'] as const).map((orientation) => {
-              const hypothesis = board.hypotheses[orientation];
-              return (
-                <OrientationOption
-                  key={orientation}
-                  orientation={orientation}
-                  active={state.orientation === orientation}
-                  recommended={board.recommendedOrientation === orientation}
-                  plausibility={hypothesis.plausibility}
-                  confidence={hypothesis.averageConfidence}
-                  onSelect={() => dispatch({ type: 'SET_ORIENTATION', orientation })}
-                />
-              );
-            })}
-          </div>
-          {board.autoRotated && (
-            <p className="flex gap-1.5 rounded-lg bg-accent/50 px-2 py-1.5 text-xs font-semibold text-ink">
-              <RotateCcw className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              The image was upside down — the board was rotated 180° before reading.
-            </p>
-          )}
-          <p className="flex gap-1.5 text-xs leading-relaxed text-muted">
-            <ScanSearch className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            Either side can be at the bottom in a board image, and both readings can be legal, so White at bottom is only the
-            default. Check the bottom row against the image and switch if it is mirrored. Switching re-reads the board and resets
-            edits.
-          </p>
-        </section>
-      )}
-
-      {/* Turn + rights */}
+      {/* Side to move hero (from approved Review mockup) */}
       <section aria-labelledby="state-heading" className="flex flex-col gap-3">
-        <h3 id="state-heading" className="label">
-          Position details
-        </h3>
-
-        <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-2">
-          <span className="text-sm font-semibold text-muted">Side to move</span>
-          <div className="grid grid-cols-2 gap-1 rounded-lg bg-surface-2 p-1" role="group" aria-label="Side to move">
+        <div>
+          <h3 id="state-heading" className="display-title text-4xl text-lilac">
+            {state.position.turn === 'w' ? 'White to move' : 'Black to move'}
+          </h3>
+          <div className="mt-3 inline-flex rounded-full border-[1.5px] border-line-strong p-0.5" role="group" aria-label="Side to move">
             {(['w', 'b'] as const).map((turn) => (
               <button
                 key={turn}
                 type="button"
                 aria-pressed={state.position.turn === turn}
                 onClick={() => dispatch({ type: 'SET_TURN', turn })}
-                className={`rounded-md px-2 py-1.5 text-sm font-bold transition-colors ${
-                  state.position.turn === turn ? 'bg-brand text-on-brand shadow-sm' : 'text-muted hover:text-ink'
+                className={`rounded-full px-5 py-1.5 text-sm font-bold transition-colors ${
+                  state.position.turn === turn ? 'bg-brand text-on-brand' : 'text-muted hover:text-ink'
                 }`}
               >
                 {turn === 'w' ? 'White' : 'Black'}
@@ -154,105 +106,154 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
           </div>
         </div>
 
-        <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] items-start gap-2">
-          <span className="pt-1.5 text-sm font-semibold text-muted">Castling</span>
-          <div className="grid grid-cols-2 gap-1.5">
-            {CASTLING_OPTIONS.map((option) => {
-              const checked = state.position.castling[option.key];
-              return (
-                <label
-                  key={option.key}
-                  title={option.hint}
-                  className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2 py-1.5 text-xs font-bold transition-colors ${
-                    checked ? 'border-transparent bg-accent/70 text-accent-ink' : 'border-line bg-surface text-muted hover:bg-surface-2'
-                  }`}
-                >
-                  <input
-                    type="checkbox"
-                    className="sr-only"
-                    checked={checked}
-                    onChange={(event) => dispatch({ type: 'SET_CASTLING', key: option.key, value: event.target.checked })}
+        {/* Orientation */}
+        {board && (
+          <div aria-labelledby="orientation-heading" className="flex flex-col gap-2 border-t border-line pt-4">
+            <div className="flex items-center justify-between gap-2">
+              <h4 id="orientation-heading" className="label">
+                Board orientation
+              </h4>
+              <span className={`chip ${state.orientationSource === 'auto' ? 'bg-surface-2 text-muted' : 'bg-warn-soft text-warn'}`}>
+                {state.orientationSource === 'auto' ? 'Default reading' : 'Chosen by you'}
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {(['white', 'black'] as const).map((orientation) => {
+                const hypothesis = board.hypotheses[orientation];
+                return (
+                  <OrientationOption
+                    key={orientation}
+                    orientation={orientation}
+                    active={state.orientation === orientation}
+                    recommended={board.recommendedOrientation === orientation}
+                    plausibility={hypothesis.plausibility}
+                    confidence={hypothesis.averageConfidence}
+                    onSelect={() => dispatch({ type: 'SET_ORIENTATION', orientation })}
                   />
-                  <span
-                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
-                      checked ? 'border-accent-ink/40 bg-accent-ink text-accent' : 'border-line-strong bg-surface'
+                );
+              })}
+            </div>
+            {board.autoRotated && (
+              <p className="flex gap-1.5 bg-accent/60 px-2.5 py-2 text-xs font-semibold text-accent-ink">
+                <RotateCcw className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                The image was upside down — the board was rotated 180° before reading.
+              </p>
+            )}
+            <p className="flex gap-1.5 text-xs leading-relaxed text-muted">
+              <ScanSearch className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pine" aria-hidden="true" />
+              Either side can be at the bottom in a board image, and both readings can be legal, so White at bottom is only the
+              default. Check the bottom row against the image and switch if it is mirrored. Switching re-reads the board and resets
+              edits.
+            </p>
+          </div>
+        )}
+
+        {/* Castling, En passant & Clocks */}
+        <div className="flex flex-col gap-3 border-t border-line pt-4">
+          <span className="label">Position details</span>
+
+          <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-start gap-2">
+            <span className="pt-1.5 text-xs font-bold text-muted">Castling</span>
+            <div className="grid grid-cols-2 gap-1.5">
+              {CASTLING_OPTIONS.map((option) => {
+                const checked = state.position.castling[option.key];
+                return (
+                  <label
+                    key={option.key}
+                    title={option.hint}
+                    className={`flex cursor-pointer items-center gap-2 border px-2 py-1.5 text-xs font-bold transition-colors ${
+                      checked
+                        ? 'border-kelly bg-kelly text-kelly-ink'
+                        : 'border-line bg-surface text-muted hover:border-line-strong hover:bg-surface-2'
                     }`}
-                    aria-hidden="true"
                   >
-                    {checked && <Check className="h-3 w-3" strokeWidth={3.5} />}
-                  </span>
-                  {option.label}
-                </label>
-              );
-            })}
+                    <input
+                      type="checkbox"
+                      className="sr-only"
+                      checked={checked}
+                      onChange={(event) => dispatch({ type: 'SET_CASTLING', key: option.key, value: event.target.checked })}
+                    />
+                    <span
+                      className={`flex h-4 w-4 shrink-0 items-center justify-center border ${
+                        checked ? 'border-kelly-ink/40 bg-kelly-ink text-kelly' : 'border-line-strong bg-surface'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {checked && <Check className="h-3 w-3" strokeWidth={3.5} />}
+                    </span>
+                    {option.label}
+                  </label>
+                );
+              })}
+            </div>
           </div>
-        </div>
 
-        <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-2">
-          <label htmlFor="ep-select" className="text-sm font-semibold text-muted">
-            En passant
-          </label>
-          <select
-            id="ep-select"
-            className="input py-1.5"
-            value={state.position.enPassant ?? ''}
-            onChange={(event) =>
-              dispatch({ type: 'SET_EN_PASSANT', square: event.target.value === '' ? null : event.target.value })
-            }
-          >
-            <option value="">None</option>
-            {EP_SQUARES.map((square) => (
-              <option key={square} value={square}>
-                {square}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-2">
-          <span className="text-sm font-semibold text-muted">Move clocks</span>
-          <div className="flex items-center gap-2">
-            <label className="flex flex-1 items-center gap-1.5 text-xs text-muted">
-              <span className="sr-only">Halfmove clock</span>
-              <input
-                type="number"
-                min={0}
-                step={1}
-                aria-label="Halfmove clock"
-                title="Halfmoves since the last capture or pawn move"
-                className="input px-2 py-1.5 font-mono text-xs"
-                value={state.position.halfmove}
-                onChange={(event) => dispatch({ type: 'SET_CLOCK', field: 'halfmove', value: Number(event.target.value) })}
-              />
-              half
+          <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-2">
+            <label htmlFor="ep-select" className="text-xs font-bold text-muted">
+              En passant
             </label>
-            <label className="flex flex-1 items-center gap-1.5 text-xs text-muted">
-              <span className="sr-only">Fullmove number</span>
-              <input
-                type="number"
-                min={1}
-                step={1}
-                aria-label="Fullmove number"
-                title="Fullmove number"
-                className="input px-2 py-1.5 font-mono text-xs"
-                value={state.position.fullmove}
-                onChange={(event) => dispatch({ type: 'SET_CLOCK', field: 'fullmove', value: Number(event.target.value) })}
-              />
-              move
-            </label>
+            <select
+              id="ep-select"
+              className="input py-1.5 text-xs font-semibold"
+              value={state.position.enPassant ?? ''}
+              onChange={(event) =>
+                dispatch({ type: 'SET_EN_PASSANT', square: event.target.value === '' ? null : event.target.value })
+              }
+            >
+              <option value="">None</option>
+              {EP_SQUARES.map((square) => (
+                <option key={square} value={square}>
+                  {square}
+                </option>
+              ))}
+            </select>
           </div>
-        </div>
 
-        <p className="flex gap-1.5 rounded-lg bg-surface-2 px-3 py-2 text-xs leading-relaxed text-muted">
-          <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          A still image cannot show the side to move, castling rights, en passant or clocks. BoardLens starts with White to
-          move, castling inferred from king/rook squares, no en passant, and clocks at 0 / 1 — adjust them if you know the game
-          state.
-        </p>
+          <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-2">
+            <span className="text-xs font-bold text-muted">Move clocks</span>
+            <div className="flex items-center gap-2">
+              <label className="flex flex-1 items-center gap-1.5 text-xs text-muted">
+                <span className="sr-only">Halfmove clock</span>
+                <input
+                  type="number"
+                  min={0}
+                  step={1}
+                  aria-label="Halfmove clock"
+                  title="Halfmoves since the last capture or pawn move"
+                  className="input px-2 py-1.5 font-mono text-xs"
+                  value={state.position.halfmove}
+                  onChange={(event) => dispatch({ type: 'SET_CLOCK', field: 'halfmove', value: Number(event.target.value) })}
+                />
+                half
+              </label>
+              <label className="flex flex-1 items-center gap-1.5 text-xs text-muted">
+                <span className="sr-only">Fullmove number</span>
+                <input
+                  type="number"
+                  min={1}
+                  step={1}
+                  aria-label="Fullmove number"
+                  title="Fullmove number"
+                  className="input px-2 py-1.5 font-mono text-xs"
+                  value={state.position.fullmove}
+                  onChange={(event) => dispatch({ type: 'SET_CLOCK', field: 'fullmove', value: Number(event.target.value) })}
+                />
+                move
+              </label>
+            </div>
+          </div>
+
+          <p className="flex gap-1.5 bg-surface-2 px-3 py-2 text-[11px] leading-relaxed text-muted">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pine" aria-hidden="true" />
+            A still image cannot show the side to move, castling rights, en passant or clocks. BoardLens starts with White to
+            move, castling inferred from king/rook squares, no en passant, and clocks at 0 / 1 — adjust them if you know the game
+            state.
+          </p>
+        </div>
       </section>
 
       {/* Validation */}
-      <section aria-labelledby="validation-heading" className="flex flex-col gap-2">
+      <section aria-labelledby="validation-heading" className="flex flex-col gap-2 border-t border-line pt-4">
         <div className="flex items-center justify-between">
           <h3 id="validation-heading" className="label">
             Legality check
@@ -269,7 +270,7 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
           )}
         </div>
         {validation.valid ? (
-          <div className="flex items-start gap-2 rounded-xl border border-good/30 bg-good-soft px-3 py-2.5 text-sm font-semibold text-good">
+          <div className="flex items-start gap-2 border border-good/40 bg-good-soft px-3 py-2.5 text-sm font-bold text-good">
             <CircleCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <div>
               Legal position
@@ -279,7 +280,7 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
             </div>
           </div>
         ) : (
-          <div role="alert" className="rounded-xl border border-danger/30 bg-danger-soft px-3 py-2.5 text-danger">
+          <div role="alert" className="border border-danger/40 bg-danger-soft px-3 py-2.5 text-danger">
             <p className="flex items-center gap-1.5 text-sm font-bold">
               <CircleAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
               {validation.errors.length} problem{validation.errors.length === 1 ? '' : 's'} to fix before playing or exporting
@@ -292,7 +293,7 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
           </div>
         )}
         {validation.warnings.length > 0 && (
-          <ul className="space-y-1 rounded-xl border border-warn/30 bg-warn-soft px-3 py-2 text-xs font-medium text-warn">
+          <ul className="space-y-1 border border-warn/40 bg-warn-soft px-3 py-2 text-xs font-medium text-warn">
             {validation.warnings.map((issue) => (
               <li key={issue.code} className="flex gap-1.5">
                 <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -304,7 +305,7 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
       </section>
 
       {/* Confidence */}
-      <section aria-labelledby="confidence-heading" className="flex flex-col gap-2">
+      <section aria-labelledby="confidence-heading" className="flex flex-col gap-2 border-t border-line pt-4">
         <div className="flex items-center justify-between">
           <h3 id="confidence-heading" className="label">
             Recognition confidence
@@ -328,7 +329,7 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
         ) : (
           <>
             <p className="text-xs leading-relaxed text-muted">
-              These squares were classified below {Math.round(threshold * 100)}% confidence (amber dots on the board). Click a
+              These squares were classified below {Math.round(threshold * 100)}% confidence (red dots on the board). Click a
               square to inspect it, then correct it on the board if needed.
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -339,8 +340,10 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
                     key={index}
                     type="button"
                     onClick={() => dispatch({ type: 'SELECT_SQUARE', index })}
-                    className={`rounded-lg border px-2 py-1 font-mono text-xs font-bold transition-colors ${
-                      selected === index ? 'border-transparent bg-brand text-on-brand' : 'border-line-strong bg-surface hover:bg-surface-2'
+                    className={`rounded-full border px-2.5 py-1 font-mono text-xs font-bold transition-colors ${
+                      selected === index
+                        ? 'border-brand bg-brand text-on-brand'
+                        : 'border-line-strong bg-surface hover:bg-surface-2'
                     }`}
                   >
                     {indexToSquare(index)}
@@ -357,9 +360,9 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
 
       {/* Selected square inspector */}
       {selected !== null && (
-        <section aria-labelledby="inspect-heading" className="rounded-xl border border-line bg-surface-2 p-3">
+        <section aria-labelledby="inspect-heading" className="border border-line-strong bg-surface-2 p-3.5">
           <div className="flex items-center justify-between gap-2">
-            <h3 id="inspect-heading" className="text-sm font-extrabold">
+            <h3 id="inspect-heading" className="display-title text-xl text-cobalt">
               Square {indexToSquare(selected)}
             </h3>
             <button
@@ -371,7 +374,7 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
             </button>
           </div>
           <div className="mt-2 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-surface-3">
+            <div className="flex h-12 w-12 items-center justify-center border border-line bg-surface">
               {selectedPiece ? (
                 <img src={pieceImages[selectedPiece]} alt={pieceLabel(selectedPiece)} className="h-10 w-10" />
               ) : (
@@ -391,7 +394,7 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
                   const same = (entry.piece ?? null) === selectedPiece;
                   return (
                     <li key={`${entry.piece ?? 'empty'}-${rank}`} className="flex items-center gap-2">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-surface-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-line bg-surface">
                         {entry.piece ? (
                           <img src={pieceImages[entry.piece]} alt="" className="h-6 w-6" aria-hidden="true" />
                         ) : (
@@ -399,9 +402,9 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
                         )}
                       </span>
                       <span className="w-24 shrink-0 text-xs font-bold">{pieceLabel(entry.piece)}</span>
-                      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-3">
+                      <span className="h-2 flex-1 overflow-hidden bg-surface-3">
                         <span
-                          className={`block h-full rounded-full ${same ? 'bg-good' : 'bg-line-strong'}`}
+                          className={`block h-full ${same ? 'bg-pine' : 'bg-line-strong/40'}`}
                           style={{ width: `${Math.max(2, Math.round(entry.probability * 100))}%` }}
                         />
                       </span>
@@ -411,7 +414,7 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
                       {!same ? (
                         <button
                           type="button"
-                          className="btn btn-secondary btn-sm px-2 py-1"
+                          className="btn btn-secondary btn-sm px-2.5 py-0.5"
                           onClick={() => dispatch({ type: 'PLACE_PIECE', index: selected, piece: entry.piece })}
                         >
                           Use
