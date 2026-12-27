@@ -612,7 +612,7 @@ export default function App() {
         <div className="flex min-w-0 flex-col gap-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h1 className="display-title text-4xl text-kelly sm:text-5xl">Review position</h1>
+              <h1 className="display-title text-4xl text-kelly sm:text-5xl">Review the position</h1>
               <p className="mt-1 text-xs font-medium text-muted">
                 {sourceLabel(capture)}
                 {state.detection ? ` · ${state.detection.boards.length} board${state.detection.boards.length === 1 ? '' : 's'} found · ${state.detection.elapsedMs} ms` : ''}
@@ -916,23 +916,13 @@ export default function App() {
 
   const renderPlaying = () => {
     if (!game) return null;
-    const playTitle =
-      game.status !== 'playing'
-        ? game.status === 'checkmate'
-          ? 'Checkmate'
-          : game.status === 'stalemate'
-            ? 'Stalemate'
-            : 'Draw'
-        : playerTurn
-          ? 'Your move'
-          : 'Engine thinking';
 
     return (
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_27rem]">
         <div className="flex min-w-0 flex-col gap-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h1 className="display-title text-4xl text-pine sm:text-5xl">{playTitle}</h1>
+              <h1 className="display-title text-4xl text-pine sm:text-5xl">Play vs Stockfish</h1>
               <p className="mt-1 text-xs font-medium text-muted">
                 {sourceLabel(state.capture)} · started from {game.startFen.split(' ')[0]?.slice(0, 24)}…
               </p>
