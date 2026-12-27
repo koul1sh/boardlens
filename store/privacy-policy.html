@@ -245,15 +245,15 @@
     .tile-strip {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      width: 100%;
-      height: 56px;
-      margin-top: 48px;
-      overflow: hidden;
+      max-width: 860px;
+      margin: 48px auto 0;
+      padding: 0 24px;
     }
     .tile-strip svg {
       display: block;
       width: 100%;
-      height: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
     }
     footer {
       max-width: 860px;
@@ -266,7 +266,7 @@
       .wrap { padding: 28px 18px 40px; }
       .topbar-inner { padding: 14px 18px; }
       .summary { padding: 20px 18px; }
-      .tile-strip { height: 42px; }
+      .tile-strip { padding: 0 18px; }
     }
   </style>
 </head>
@@ -432,7 +432,7 @@
   </main>
 
   <div class="tile-strip" aria-hidden="true">
-    <svg viewBox="0 0 60 60" preserveAspectRatio="none">
+    <svg viewBox="0 0 60 60">
       <rect width="60" height="60" fill="#E0A1CA"/>
       <rect x="0" y="0" width="20" height="20" fill="#2E7D6B"/>
       <rect x="40" y="0" width="20" height="20" fill="#2E7D6B"/>
@@ -440,16 +440,16 @@
       <rect x="0" y="40" width="20" height="20" fill="#2E7D6B"/>
       <rect x="40" y="40" width="20" height="20" fill="#2E7D6B"/>
     </svg>
-    <svg viewBox="0 0 60 60" preserveAspectRatio="none">
+    <svg viewBox="0 0 60 60">
       <rect width="60" height="60" fill="#F4DE5C"/>
       <circle cx="30" cy="30" r="22" fill="#D94130"/>
       <rect x="30" y="28" width="26" height="4" fill="#F4DE5C"/>
     </svg>
-    <svg viewBox="0 0 60 60" preserveAspectRatio="none">
+    <svg viewBox="0 0 60 60">
       <rect width="60" height="60" fill="#58B86E"/>
       <path d="M18 60c0-14 6-22 10-28l-8 3-5-8 14-14 7-3 5 6c5 6 8 15 8 26v18H18Z" fill="#3F62C4"/>
     </svg>
-    <svg viewBox="0 0 60 60" preserveAspectRatio="none">
+    <svg viewBox="0 0 60 60">
       <rect width="60" height="60" fill="#D94130"/>
       <g stroke="#F4DE5C" stroke-width="6" stroke-linecap="butt">
         <line x1="30" y1="10" x2="30" y2="50"/>
@@ -458,11 +458,11 @@
         <line x1="44" y1="16" x2="16" y2="44"/>
       </g>
     </svg>
-    <svg viewBox="0 0 60 60" preserveAspectRatio="none">
+    <svg viewBox="0 0 60 60">
       <rect width="60" height="60" fill="#5A4B9B"/>
       <polygon points="30,10 35.8,22.4 49.5,24.1 39.4,33.5 42,47 30,40.3 18,47 20.6,33.5 10.5,24.1 24.2,22.4" fill="#58B86E"/>
     </svg>
-    <svg viewBox="0 0 60 60" preserveAspectRatio="none">
+    <svg viewBox="0 0 60 60">
       <rect width="60" height="60" fill="#5A4B9B"/>
       <rect x="19" y="19" width="22" height="22" fill="#E0A1CA"/>
     </svg>
