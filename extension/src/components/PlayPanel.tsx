@@ -46,17 +46,16 @@ export function PlayPanel({ state, dispatch, engine, difficulty, onDifficultyCha
           : 'Engine is thinking…';
 
   return (
-    <div className="flex flex-col gap-4">
-      {/* Status */}
-      <section className="card p-4">
-        <div className="flex items-start justify-between gap-3">
+    <div className="flex flex-col gap-5">
+      {/* Solid Soft Lilac Stockfish block (from approved Play mockup) */}
+      <section className="bg-lilac p-6 text-lilac-ink" aria-labelledby="engine-heading">
+        <div className="flex items-start justify-between gap-2">
           <div>
-            <p className="label">Game status</p>
-            <p className="mt-1 text-lg font-extrabold leading-tight" role="status">
+            <h3 id="engine-heading" className="display-title flex items-center gap-2 text-4xl text-cobalt">
+              Stockfish · {preset.label}
+            </h3>
+            <p className="mt-1.5 text-xs font-semibold text-lilac-ink/80" role="status">
               {headline}
-            </p>
-            <p className="mt-1 text-xs font-medium text-muted">
-              You play {sideName(state.playerColor)} · Engine plays {sideName(engineSide)} · {preset.label}
             </p>
           </div>
           {resultLabel ? (
@@ -65,138 +64,171 @@ export function PlayPanel({ state, dispatch, engine, difficulty, onDifficultyCha
               {resultLabel}
             </span>
           ) : thinking ? (
-            <span className="chip bg-surface-2 text-muted">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-accent-strong" aria-hidden="true" />
+            <span className="chip bg-white/80 text-[#1d1d1b]">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-vermilion" aria-hidden="true" />
               Searching
             </span>
           ) : (
-            <span className="chip bg-good-soft text-good">
-              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="chip bg-white/80 text-[#1d1d1b]">
+              <Check className="h-3.5 w-3.5 text-pine" aria-hidden="true" />
               Local engine
             </span>
           )}
         </div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={() => dispatch({ type: 'NEW_GAME_FROM_POSITION' })}
+
+        {/* Flat difficulty pills + synced accessible select */}
+        <div className="mt-4 flex flex-wrap items-center gap-1.5">
+          {DIFFICULTY_ORDER.map((id) => {
+            const active = difficulty === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => onDifficultyChange(id)}
+                className={`rounded-full border-[1.5px] px-3.5 py-1 text-xs font-extrabold transition-colors ${
+                  active
+                    ? 'border-accent bg-accent text-accent-ink'
+                    : 'border-[#1d1d1b]/65 bg-transparent text-[#1d1d1b] hover:bg-white/30'
+                }`}
+              >
+                {DIFFICULTY_PRESETS[id].label}
+              </button>
+            );
+          })}
+          <select
+            aria-label="Engine strength"
+            className="sr-only"
+            value={difficulty}
+            onChange={(event) => onDifficultyChange(event.target.value as EngineDifficulty)}
           >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            Rematch
-          </button>
-          <button type="button" className="btn btn-secondary btn-sm" onClick={() => dispatch({ type: 'BACK_TO_EDIT' })}>
-            <Swords className="h-3.5 w-3.5" aria-hidden="true" />
-            Back to editor
-          </button>
-        </div>
-      </section>
-
-      {/* Engine */}
-      <section className="card p-4" aria-labelledby="engine-heading">
-        <div className="flex items-center justify-between gap-2">
-          <h3 id="engine-heading" className="flex items-center gap-2 text-sm font-extrabold">
-            <Cpu className="h-4 w-4 text-accent-strong" aria-hidden="true" />
-            Stockfish analysis
-          </h3>
-          <label className="flex items-center gap-1.5 text-xs font-semibold text-muted">
-            <span className="sr-only">Engine strength</span>
-            <select
-              aria-label="Engine strength"
-              className="input w-auto py-1 pr-7 text-xs font-bold"
-              value={difficulty}
-              onChange={(event) => onDifficultyChange(event.target.value as EngineDifficulty)}
-            >
-              {DIFFICULTY_ORDER.map((id) => (
-                <option key={id} value={id}>
-                  {DIFFICULTY_PRESETS[id].label}
-                </option>
-              ))}
-            </select>
-          </label>
+            {DIFFICULTY_ORDER.map((id) => (
+              <option key={id} value={id}>
+                {DIFFICULTY_PRESETS[id].label}
+              </option>
+            ))}
+          </select>
         </div>
 
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          <div className="rounded-xl bg-surface-2 px-3 py-2">
-            <p className="label">Eval (White)</p>
-            <p className="mt-0.5 font-mono text-lg font-bold" data-testid="engine-score">
+        {/* Expressive Cobalt Blue evaluation stat + compact Depth/Nodes */}
+        <div className="mt-5 flex items-end justify-between gap-4 border-t border-[#1d1d1b]/15 pt-4">
+          <div>
+            <p className="display-title text-5xl text-cobalt" data-testid="engine-score">
               {formatScore(ui.score ?? undefined, 'w')}
             </p>
-          </div>
-          <div className="rounded-xl bg-surface-2 px-3 py-2">
-            <p className="label">Depth</p>
-            <p className="mt-0.5 font-mono text-lg font-bold">{ui.depth ?? '—'}</p>
-          </div>
-          <div className="rounded-xl bg-surface-2 px-3 py-2">
-            <p className="label">Nodes</p>
-            <p className="mt-0.5 font-mono text-lg font-bold">
-              {ui.nodes === null ? '—' : ui.nodes >= 1_000_000 ? `${(ui.nodes / 1_000_000).toFixed(1)}M` : `${Math.round(ui.nodes / 1000)}k`}
+            <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#1d1d1b]/75">
+              Evaluation (White)
             </p>
+          </div>
+          <div className="flex gap-4 text-right">
+            <div>
+              <p className="font-mono text-base font-bold text-[#1d1d1b]">{ui.depth ?? '—'}</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#1d1d1b]/65">Depth</p>
+            </div>
+            <div>
+              <p className="font-mono text-base font-bold text-[#1d1d1b]">
+                {ui.nodes === null ? '—' : ui.nodes >= 1_000_000 ? `${(ui.nodes / 1_000_000).toFixed(1)}M` : `${Math.round(ui.nodes / 1000)}k`}
+              </p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#1d1d1b]/65">Nodes</p>
+            </div>
           </div>
         </div>
 
-        <div className="mt-3 rounded-xl bg-surface-2 px-3 py-2.5">
-          <p className="label">Best line</p>
-          <p className="mt-1 min-h-[1.5rem] font-mono text-xs leading-relaxed text-ink">
+        <div className="mt-4 bg-white/55 px-3 py-2">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#1d1d1b]/65">Best line</p>
+          <p className="mt-0.5 min-h-[1.25rem] font-mono text-xs font-semibold leading-relaxed text-[#1d1d1b]">
             {pvSan.length > 0 ? pvSan.join(' ') : thinking ? 'Calculating…' : 'Play a move or ask for a hint.'}
           </p>
         </div>
 
         {ui.hint && (
-          <p className="mt-3 flex items-center gap-2 rounded-xl border border-[#4aa3ff]/35 bg-[#4aa3ff]/10 px-3 py-2 text-xs font-bold text-ink">
-            <Lightbulb className="h-4 w-4 shrink-0 text-[#2f82ff]" aria-hidden="true" />
+          <p className="mt-3 flex items-center gap-2 bg-accent px-3 py-2 text-xs font-extrabold text-accent-ink">
+            <Lightbulb className="h-4 w-4 shrink-0 text-vermilion" aria-hidden="true" />
             Hint: play {ui.hint.uci.slice(0, 2)} → {ui.hint.uci.slice(2, 4)}
             {ui.hint.uci.length > 4 ? ` (promote to ${ui.hint.uci[4]!.toUpperCase()})` : ''}
           </p>
         )}
         {hintLoading && (
-          <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-muted">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-accent-strong" aria-hidden="true" />
+          <p className="mt-3 flex items-center gap-2 text-xs font-bold text-[#1d1d1b]/80">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-cobalt" aria-hidden="true" />
             Looking for the best move…
           </p>
         )}
         {ui.error && (
-          <p role="alert" className="mt-3 rounded-xl border border-danger/30 bg-danger-soft px-3 py-2 text-xs font-semibold leading-relaxed text-danger">
+          <p role="alert" className="mt-3 border border-danger/50 bg-danger-soft px-3 py-2 text-xs font-semibold leading-relaxed text-danger">
             {ui.error}
           </p>
         )}
-        <p className="mt-3 flex gap-1.5 text-[11px] leading-relaxed text-muted">
-          <Bot className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          Stockfish 19 (lite, single-threaded WASM) runs in a local worker. The engine is only downloaded the first time you
-          start a game.
+
+        <p className="mt-3 text-[11px] font-medium text-[#1d1d1b]/75">
+          You play {sideName(state.playerColor)} · Engine plays {sideName(engineSide)} · {preset.label}
         </p>
       </section>
 
-      {/* Moves */}
-      <section className="card p-4" aria-labelledby="moves-heading">
+      {/* Crisp Pine-bordered Move List + Footer actions */}
+      <section className="flex flex-col border-[1.5px] border-pine bg-surface p-5" aria-labelledby="moves-heading">
         <div className="flex items-center justify-between gap-2">
-          <h3 id="moves-heading" className="label">
+          <h3 id="moves-heading" className="label text-pine">
             Moves
           </h3>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={onCopyPgn} disabled={game.moves.length === 0}>
-            {pgnCopied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
-            {pgnCopied ? 'PGN copied' : 'Copy PGN'}
-          </button>
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted">
+            <Cpu className="h-3 w-3 text-pine" aria-hidden="true" />
+            Stockfish 19 WASM
+          </span>
         </div>
         {pairs.length === 0 ? (
-          <p className="mt-2 text-xs leading-relaxed text-muted">
+          <p className="mt-3 text-xs leading-relaxed text-muted">
             No moves yet. Make a move on the board{state.playerColor === 'b' ? ' — the engine moves first as White.' : '.'}
           </p>
         ) : (
-          <ol className="mt-2 max-h-64 space-y-0.5 overflow-y-auto pr-1 font-mono text-xs">
+          <ol className="mt-3 max-h-60 space-y-0.5 overflow-y-auto pr-1 font-mono text-xs">
             {pairs.map((pair) => {
               const isLast = (move: typeof pair.white) =>
                 !!move && !!game.lastMove && move.from === game.lastMove.from && move.to === game.lastMove.to;
               return (
-                <li key={pair.number} className="grid grid-cols-[2.2rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-1 rounded-md px-1 py-1 odd:bg-surface-2">
+                <li key={pair.number} className="grid grid-cols-[2.2rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-1 px-1.5 py-1 odd:bg-surface-2">
                   <span className="text-faint">{pair.number}.</span>
-                  <span className={isLast(pair.white) ? 'font-bold text-ink' : 'text-ink'}>{pair.white?.san ?? '…'}</span>
-                  <span className={isLast(pair.black) ? 'font-bold text-ink' : 'text-ink'}>{pair.black?.san ?? ''}</span>
+                  <span className={isLast(pair.white) ? 'font-extrabold text-pine' : 'text-ink'}>{pair.white?.san ?? '…'}</span>
+                  <span className={isLast(pair.black) ? 'font-extrabold text-pine' : 'text-ink'}>{pair.black?.san ?? ''}</span>
                 </li>
               );
             })}
           </ol>
         )}
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-pine/30 pt-3.5 text-xs font-bold">
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 text-pine hover:underline disabled:opacity-40"
+            onClick={onCopyPgn}
+            disabled={game.moves.length === 0}
+          >
+            {pgnCopied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+            {pgnCopied ? 'PGN copied' : 'Copy PGN'}
+          </button>
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 text-cobalt hover:underline"
+            onClick={() => dispatch({ type: 'NEW_GAME_FROM_POSITION' })}
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            Rematch
+          </button>
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 text-cobalt hover:underline"
+            onClick={() => dispatch({ type: 'BACK_TO_EDIT' })}
+          >
+            <Swords className="h-3.5 w-3.5" aria-hidden="true" />
+            Back to editor
+          </button>
+        </div>
+
+        <p className="mt-3 flex gap-1.5 text-[11px] leading-relaxed text-muted">
+          <Bot className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pine" aria-hidden="true" />
+          Stockfish 19 (lite, single-threaded WASM) runs in a local worker. The engine is only downloaded the first time you
+          start a game.
+        </p>
       </section>
     </div>
   );

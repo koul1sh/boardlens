@@ -46,8 +46,8 @@ import { DIFFICULTY_PRESETS } from '../services/engine/protocol';
 import { clearCapture, createCaptureId, getCapture, getLatestCapture, saveCapture } from '../services/captureStore';
 import { chesscomAnalysisUrl, lichessAnalysisUrl } from '../services/platform';
 import { copyText } from '../utils/clipboard';
-import { assetUrl } from '../utils/asset';
 import { readImageFile } from '../utils/image';
+import { BauhausTileStrip, BrandMark, EvalBar } from '../components/BauhausBrand';
 import { ChessBoard } from '../components/ChessBoard';
 import { PositionPanel } from '../components/PositionPanel';
 import { FenPanel } from '../components/FenPanel';
@@ -429,120 +429,122 @@ export default function App() {
   const renderIdle = () => {
     const capture = state.capture;
     return (
-      <div className="mx-auto grid w-full max-w-5xl gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <section className="card p-6 sm:p-8">
-          <span className="chip bg-accent/60 text-accent-ink">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            Local-first board recognition
-          </span>
-          <h1 className="mt-3 text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl">
-            Turn any chess position into a playable game.
-          </h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
-            Drop in a screenshot, a diagram, or a paused YouTube frame. BoardLens finds the board, reads all 64 squares on your
-            device, and lets you fix anything before playing Stockfish or sending the FEN to Lichess or Chess.com.
-          </p>
-
-          <div
-            onDragOver={(event) => {
-              event.preventDefault();
-              setDragActive(true);
-            }}
-            onDragLeave={() => setDragActive(false)}
-            onDrop={onDrop}
-            className={`mt-6 flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
-              dragActive ? 'border-accent-strong bg-accent/15' : 'border-line-strong bg-surface-2'
-            }`}
-          >
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-on-brand">
-              <Upload className="h-5 w-5" aria-hidden="true" />
+      <div className="mx-auto flex w-full max-w-5xl flex-col border border-line bg-surface">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_21rem]">
+          <section className="p-6 sm:p-10">
+            <span className="chip bg-lilac-soft text-ink">
+              <Sparkles className="h-3.5 w-3.5 text-cobalt" aria-hidden="true" />
+              Local-first board recognition
             </span>
-            <p className="text-sm font-bold">{dragActive ? 'Drop the image to start reading it' : 'Drag & drop an image here'}</p>
-            <div className="flex flex-wrap justify-center gap-2">
-              <button type="button" className="btn btn-accent" onClick={() => fileInputRef.current?.click()}>
-                <ImagePlus className="h-4 w-4" aria-hidden="true" />
-                Choose an image
-              </button>
-              {capture && (
-                <button type="button" className="btn btn-secondary" onClick={() => dispatch({ type: 'RETRY_DETECTION' })}>
-                  <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                  Try this capture again
-                </button>
-              )}
-            </div>
-            <p className="text-xs text-muted">
-              PNG, JPEG, WebP or GIF · or press <span className="kbd">Ctrl</span> + <span className="kbd">V</span> to paste
+            <h1 className="display-title mt-4 text-5xl text-kelly sm:text-6xl">
+              Turn any chess position into a playable game.
+            </h1>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
+              Drop in a screenshot, a diagram, or a paused YouTube frame. BoardLens finds the board, reads all 64 squares on your
+              device, and lets you fix anything before playing Stockfish or sending the FEN to Lichess or Chess.com.
             </p>
-          </div>
 
-          {state.error && (
-            <div role="alert" className="mt-4 flex items-start gap-2 rounded-xl border border-danger/30 bg-danger-soft px-3 py-2.5 text-sm text-danger">
-              <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <p className="flex-1 font-semibold leading-relaxed">{state.error}</p>
-              {capture && (
-                <button type="button" className="btn btn-ghost btn-sm text-danger" onClick={startOver}>
-                  Remove
+            <div
+              onDragOver={(event) => {
+                event.preventDefault();
+                setDragActive(true);
+              }}
+              onDragLeave={() => setDragActive(false)}
+              onDrop={onDrop}
+              className={`mt-7 flex flex-col items-center justify-center gap-3.5 border-2 border-dashed px-6 py-10 text-center transition-colors ${
+                dragActive ? 'border-pine bg-lilac-soft/60' : 'border-line-strong/40 bg-surface-2'
+              }`}
+            >
+              <span className="flex h-12 w-12 items-center justify-center bg-lilac text-lilac-ink">
+                <Upload className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="text-sm font-bold">{dragActive ? 'Drop the image to start reading it' : 'Drag & drop an image here'}</p>
+              <div className="flex flex-wrap justify-center gap-2.5">
+                <button type="button" className="btn btn-accent" onClick={() => fileInputRef.current?.click()}>
+                  <ImagePlus className="h-4 w-4" aria-hidden="true" />
+                  Choose an image
                 </button>
-              )}
-            </div>
-          )}
-
-          {capture && (
-            <div className="mt-5 flex items-center gap-3 rounded-xl border border-line bg-surface-2 p-3">
-              <img
-                src={capture.dataUrl}
-                alt="Capture that could not be read automatically"
-                className="h-20 w-28 rounded-lg border border-line object-contain"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold">{sourceLabel(capture)}</p>
-                <p className="mt-0.5 text-xs text-muted">
-                  {capture.width} × {capture.height} px · {captureKindLabel(capture.source.kind)}
-                </p>
-                <p className="mt-1 text-xs text-muted">
-                  If the board is only part of this image, crop tighter (or use “Select region” from the toolbar popup) and try
-                  again.
-                </p>
+                {capture && (
+                  <button type="button" className="btn btn-secondary" onClick={() => dispatch({ type: 'RETRY_DETECTION' })}>
+                    <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                    Try this capture again
+                  </button>
+                )}
               </div>
+              <p className="text-xs text-muted">
+                PNG, JPEG, WebP or GIF · or press <span className="kbd">Ctrl</span> + <span className="kbd">V</span> to paste
+              </p>
             </div>
-          )}
-        </section>
 
-        <aside className="flex flex-col gap-4">
-          <div className="card p-4">
-            <h2 className="flex items-center gap-2 text-sm font-extrabold">
-              <ScanSearch className="h-4 w-4 text-accent-strong" aria-hidden="true" />
-              Capture straight from a page
-            </h2>
-            <p className="mt-2 text-xs leading-relaxed text-muted">
-              Open the BoardLens toolbar popup on a YouTube video, an online game or an article. Capture the visible tab, pick a
-              board on the page, or drag a region — it opens here automatically. The popup is only a launcher; no script runs
-              on pages until you ask for one.
-            </p>
-          </div>
-          <div className="card p-4">
-            <h2 className="flex items-center gap-2 text-sm font-extrabold">
-              <Lock className="h-4 w-4 text-accent-strong" aria-hidden="true" />
-              Private by design
-            </h2>
-            <p className="mt-2 text-xs leading-relaxed text-muted">
-              Recognition, editing and the Stockfish engine all run inside this extension. Images never leave your browser, and
-              nothing is sent anywhere until you open a Lichess or Chess.com link yourself.
-            </p>
-          </div>
-          <div className="card p-4">
-            <h2 className="flex items-center gap-2 text-sm font-extrabold">
-              <ShieldCheck className="h-4 w-4 text-accent-strong" aria-hidden="true" />
-              What happens next
-            </h2>
-            <ol className="mt-2 list-decimal space-y-1 pl-4 text-xs leading-relaxed text-muted">
-              <li>The board is located and all 64 squares are classified locally.</li>
-              <li>You review the reading, with low-confidence squares flagged.</li>
-              <li>Fix any square, set side to move and castling, and check legality.</li>
-              <li>Play Stockfish or send the exact FEN to Lichess / Chess.com.</li>
-            </ol>
-          </div>
-        </aside>
+            {state.error && (
+              <div role="alert" className="mt-5 flex items-start gap-2 border border-danger/40 bg-danger-soft px-3.5 py-2.5 text-sm text-danger">
+                <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <p className="flex-1 font-semibold leading-relaxed">{state.error}</p>
+                {capture && (
+                  <button type="button" className="btn btn-ghost btn-sm text-danger" onClick={startOver}>
+                    Remove
+                  </button>
+                )}
+              </div>
+            )}
+
+            {capture && (
+              <div className="mt-5 flex items-center gap-3 border border-line bg-surface-2 p-3">
+                <img
+                  src={capture.dataUrl}
+                  alt="Capture that could not be read automatically"
+                  className="h-20 w-28 border border-line object-contain"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-bold">{sourceLabel(capture)}</p>
+                  <p className="mt-0.5 text-xs text-muted">
+                    {capture.width} × {capture.height} px · {captureKindLabel(capture.source.kind)}
+                  </p>
+                  <p className="mt-1 text-xs text-muted">
+                    If the board is only part of this image, crop tighter (or use “Select region” from the toolbar popup) and try
+                    again.
+                  </p>
+                </div>
+              </div>
+            )}
+          </section>
+
+          <aside className="flex flex-col border-t border-line lg:border-t-0 lg:border-l">
+            <div className="bg-pine p-6 text-pine-ink">
+              <h2 className="display-title flex items-center gap-2 text-2xl text-accent">
+                <ScanSearch className="h-5 w-5 shrink-0" aria-hidden="true" />
+                Capture straight from a page
+              </h2>
+              <p className="mt-2.5 text-xs leading-relaxed text-pine-ink/90">
+                Open the BoardLens toolbar popup on a YouTube video, an online game or an article. Capture the visible tab, pick a
+                board on the page, or drag a region — it opens here automatically.
+              </p>
+            </div>
+            <div className="border-t border-line bg-lilac p-6 text-lilac-ink">
+              <h2 className="display-title flex items-center gap-2 text-2xl text-cobalt">
+                <Lock className="h-5 w-5 shrink-0" aria-hidden="true" />
+                Private by design
+              </h2>
+              <p className="mt-2.5 text-xs font-medium leading-relaxed text-lilac-ink/85">
+                Recognition, editing and the Stockfish engine all run inside this extension. Images never leave your browser, and
+                nothing is sent anywhere until you open a Lichess or Chess.com link yourself.
+              </p>
+            </div>
+            <div className="flex-1 border-t border-line bg-surface p-6">
+              <h2 className="display-title flex items-center gap-2 text-2xl text-ink">
+                <ShieldCheck className="h-5 w-5 shrink-0 text-kelly" aria-hidden="true" />
+                What happens next
+              </h2>
+              <ol className="mt-3 list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-muted">
+                <li>The board is located and all 64 squares are classified locally.</li>
+                <li>You review the reading, with low-confidence squares flagged.</li>
+                <li>Fix any square, set side to move and castling, and check legality.</li>
+                <li>Play Stockfish or send the exact FEN to Lichess / Chess.com.</li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+        <BauhausTileStrip className="h-16 sm:h-20" />
       </div>
     );
   };
@@ -553,31 +555,27 @@ export default function App() {
     return (
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
         <div className="card overflow-hidden">
-          <div className="relative flex max-h-[58vh] items-center justify-center bg-[#0b120f] p-3">
+          <div className="relative flex max-h-[58vh] items-center justify-center bg-[#1d1d1b] p-4">
             {state.capture && (
               <img
                 src={state.capture.dataUrl}
                 alt="Captured image being analysed"
-                className="max-h-[52vh] w-auto max-w-full rounded-lg object-contain opacity-95"
+                className="max-h-[52vh] w-auto max-w-full object-contain"
               />
             )}
-            <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-accent/15 to-transparent"
-              aria-hidden="true"
-            />
           </div>
-          <div className="flex flex-col gap-3 p-5">
+          <div className="flex flex-col gap-3 p-6">
             <div className="flex items-end justify-between gap-3">
               <div>
-                <p className="text-sm font-extrabold">Reading the board on your device…</p>
-                <p className="mt-0.5 text-xs text-muted" aria-live="polite">
+                <p className="display-title text-2xl text-pine">Reading the board on your device…</p>
+                <p className="mt-1 text-xs font-medium text-muted" aria-live="polite">
                   {label}
                 </p>
               </div>
-              <span className="font-mono text-sm font-bold">{Math.round(percent)}%</span>
+              <span className="display-title text-3xl text-ink">{Math.round(percent)}%</span>
             </div>
             <div
-              className="h-2 overflow-hidden rounded-full bg-surface-3"
+              className="h-3 overflow-hidden bg-surface-3"
               role="progressbar"
               aria-label="Recognition progress"
               aria-valuemin={0}
@@ -585,11 +583,11 @@ export default function App() {
               aria-valuenow={Math.round(percent)}
             >
               <div
-                className="h-full rounded-full bg-accent-strong transition-[width] duration-300"
+                className="h-full bg-kelly transition-[width] duration-300"
                 style={{ width: `${Math.max(3, percent)}%` }}
               />
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <p className="max-w-md text-[11px] leading-relaxed text-muted">
                 The first run loads ONNX Runtime and the 4.4 MB classifier locally, which takes a few seconds. Later captures
                 reuse them.
@@ -609,77 +607,75 @@ export default function App() {
     const capture = state.capture;
     const boards = state.detection?.boards ?? [];
     return (
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-tight">Review the position</h1>
-            <p className="mt-0.5 text-xs text-muted">
-              {sourceLabel(capture)}
-              {state.detection ? ` · ${state.detection.boards.length} board${state.detection.boards.length === 1 ? '' : 's'} found · ${state.detection.elapsedMs} ms` : ''}
-            </p>
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_27rem]">
+        {/* Left: headline + graphic board on lilac mat + flat pill toolbar */}
+        <div className="flex min-w-0 flex-col gap-5">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h1 className="display-title text-4xl text-kelly sm:text-5xl">Review position</h1>
+              <p className="mt-1 text-xs font-medium text-muted">
+                {sourceLabel(capture)}
+                {state.detection ? ` · ${state.detection.boards.length} board${state.detection.boards.length === 1 ? '' : 's'} found · ${state.detection.elapsedMs} ms` : ''}
+              </p>
+            </div>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={startOver}>
+              <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" />
+              New image
+            </button>
           </div>
-          <button type="button" className="btn btn-secondary btn-sm" onClick={startOver}>
-            <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" />
-            New image
-          </button>
-        </div>
 
-        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_27rem]">
-          {/* Left: board + editing */}
-          <div className="flex min-w-0 flex-col gap-4">
-            <div className="card flex flex-col gap-3 p-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-1 rounded-lg bg-surface-2 p-1" role="group" aria-label="Edit tool">
-                  {TOOL_META.map((tool) => {
-                    const Icon = tool.icon;
-                    const active = state.tool === tool.id;
-                    return (
-                      <button
-                        key={tool.id}
-                        type="button"
-                        aria-pressed={active}
-                        title={tool.hint}
-                        onClick={() => dispatch({ type: 'SET_TOOL', tool: tool.id })}
-                        className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-bold transition-colors ${
-                          active ? 'bg-brand text-on-brand shadow-sm' : 'text-muted hover:text-ink'
-                        }`}
-                      >
-                        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                        {tool.label}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Piece palette">
-                  {PALETTE_ORDER.map((piece) => {
-                    const active = state.tool === 'place' && state.palettePiece === piece;
-                    return (
-                      <button
-                        key={piece}
-                        type="button"
-                        aria-label={`Place ${PIECE_NAMES[piece]}`}
-                        aria-pressed={active}
-                        title={`Place ${PIECE_NAMES[piece]}`}
-                        onClick={() => dispatch({ type: 'SET_PALETTE', piece })}
-                        className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${
-                          active
-                            ? 'border-transparent bg-accent shadow-sm'
-                            : 'border-line bg-surface hover:border-line-strong hover:bg-surface-2'
-                        }`}
-                      >
-                        <img src={pieceImages[piece]} alt="" className="h-7 w-7" draggable={false} aria-hidden="true" />
-                      </button>
-                    );
-                  })}
-                </div>
+          {state.notice && (
+            <div className="flex items-start gap-2 border border-line bg-surface-2 px-3.5 py-2.5 text-xs font-semibold text-ink">
+              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cobalt" aria-hidden="true" />
+              <span className="flex-1 leading-relaxed">{state.notice}</span>
+              <button
+                type="button"
+                className="p-0.5 text-muted hover:text-ink"
+                aria-label="Dismiss notice"
+                onClick={() => dispatch({ type: 'DISMISS_NOTICE' })}
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          <div className="bl-board-mat mx-auto w-full max-w-[640px]">
+            <ChessBoard
+              board={state.position.board}
+              flipped={state.flipped}
+              interactive
+              selectedSquare={state.selectedSquare}
+              lowConfidence={lowSet}
+              onSquareClick={(index) => dispatch({ type: 'SQUARE_CLICK', index })}
+              ariaLabel="Position editor board"
+              pieceSet={settings.pieceSet}
+            />
+          </div>
+
+          {/* Flat pill toolbar & piece palette */}
+          <div className="mx-auto flex w-full max-w-[640px] flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Edit tool">
+                {TOOL_META.map((tool) => {
+                  const Icon = tool.icon;
+                  const active = state.tool === tool.id;
+                  return (
+                    <button
+                      key={tool.id}
+                      type="button"
+                      aria-pressed={active}
+                      title={tool.hint}
+                      onClick={() => dispatch({ type: 'SET_TOOL', tool: tool.id })}
+                      className={`btn btn-sm ${active ? 'btn-primary' : 'bg-surface-2 text-ink hover:bg-surface-3'}`}
+                    >
+                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      {tool.label}
+                    </button>
+                  );
+                })}
               </div>
-              <div className="flex flex-wrap items-center gap-1.5 border-t border-line pt-2.5">
-                <p className="mr-auto flex items-center gap-1.5 text-xs text-muted">
-                  <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  {state.tool === 'place'
-                    ? `Click a square to place the ${PIECE_NAMES[state.palettePiece].toLowerCase()}.`
-                    : toolMeta.hint}
-                </p>
+
+              <div className="ml-auto flex flex-wrap items-center gap-1">
                 <button
                   type="button"
                   className="btn btn-ghost btn-sm"
@@ -731,35 +727,37 @@ export default function App() {
               </div>
             </div>
 
-            {state.notice && (
-              <div className="flex items-start gap-2 rounded-xl border border-line bg-surface-2 px-3 py-2 text-xs font-semibold text-ink">
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
-                <span className="flex-1 leading-relaxed">{state.notice}</span>
-                <button
-                  type="button"
-                  className="rounded p-0.5 text-muted hover:text-ink"
-                  aria-label="Dismiss notice"
-                  onClick={() => dispatch({ type: 'DISMISS_NOTICE' })}
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-y border-line py-2.5">
+              <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Piece palette">
+                {PALETTE_ORDER.map((piece) => {
+                  const active = state.tool === 'place' && state.palettePiece === piece;
+                  return (
+                    <button
+                      key={piece}
+                      type="button"
+                      aria-label={`Place ${PIECE_NAMES[piece]}`}
+                      aria-pressed={active}
+                      title={`Place ${PIECE_NAMES[piece]}`}
+                      onClick={() => dispatch({ type: 'SET_PALETTE', piece })}
+                      className={`flex h-9 w-9 items-center justify-center border transition-colors ${
+                        active
+                          ? 'border-line-strong bg-accent'
+                          : 'border-line bg-surface hover:border-line-strong hover:bg-surface-2'
+                      }`}
+                    >
+                      <img src={pieceImages[piece]} alt="" className="h-7 w-7" draggable={false} aria-hidden="true" />
+                    </button>
+                  );
+                })}
               </div>
-            )}
-
-            <div className="mx-auto w-full max-w-[620px]">
-              <ChessBoard
-                board={state.position.board}
-                flipped={state.flipped}
-                interactive
-                selectedSquare={state.selectedSquare}
-                lowConfidence={lowSet}
-                onSquareClick={(index) => dispatch({ type: 'SQUARE_CLICK', index })}
-                ariaLabel="Position editor board"
-                pieceSet={settings.pieceSet}
-              />
+              <p className="text-[11px] font-medium text-muted">
+                {state.tool === 'place'
+                  ? `Click a square to place the ${PIECE_NAMES[state.palettePiece].toLowerCase()}.`
+                  : toolMeta.hint}
+              </p>
             </div>
 
-            <div className="card mx-auto flex w-full max-w-[620px] items-center gap-2 px-3 py-2">
+            <div className="flex items-center gap-2 border border-line bg-surface-2 px-3 py-2">
               <span className="label shrink-0">FEN</span>
               <code
                 data-testid="fen-bar"
@@ -775,12 +773,12 @@ export default function App() {
             </div>
 
             {capture && (
-              <div className="card mx-auto flex w-full max-w-[620px] flex-col gap-3 p-3 sm:flex-row sm:items-center">
+              <div className="flex flex-col gap-3 border border-line bg-surface p-3 sm:flex-row sm:items-center">
                 <div className="flex min-w-0 flex-1 items-center gap-3">
                   <img
                     src={capture.dataUrl}
                     alt={`Source image: ${sourceLabel(capture)}`}
-                    className="h-16 w-24 shrink-0 rounded-lg border border-line bg-surface-2 object-contain"
+                    className="h-16 w-24 shrink-0 border border-line bg-surface-2 object-contain"
                   />
                   <div className="min-w-0">
                     <p className="label">Source image</p>
@@ -806,8 +804,8 @@ export default function App() {
                             aria-pressed={active}
                             title={`Board ${index + 1} · ${board.method} · score ${board.score.toFixed(2)}`}
                             onClick={() => dispatch({ type: 'SELECT_BOARD', boardId: board.id })}
-                            className={`overflow-hidden rounded-lg border-2 bg-surface-2 transition-colors ${
-                              active ? 'border-accent-strong' : 'border-line hover:border-line-strong'
+                            className={`overflow-hidden border-2 bg-surface-2 transition-colors ${
+                              active ? 'border-pine' : 'border-line hover:border-line-strong'
                             }`}
                           >
                             {board.previewDataUrl ? (
@@ -824,114 +822,129 @@ export default function App() {
               </div>
             )}
           </div>
+        </div>
 
-          {/* Right: panels */}
-          <aside className="flex min-w-0 flex-col gap-4">
-            <div className="card overflow-hidden">
-              <div className="flex gap-1 border-b border-line bg-surface-2/60 px-2 pt-2" role="tablist" aria-label="Position panels">
-                {PANEL_TABS.map((tab) => {
-                  const active = state.panelTab === tab.id;
-                  return (
+        {/* Right: hairline editorial panel + solid Pine Teal Play block */}
+        <aside className="flex min-w-0 flex-col border border-line bg-surface">
+          <div className="flex gap-1 border-b border-line px-4 pt-2" role="tablist" aria-label="Position panels">
+            {PANEL_TABS.map((tab) => {
+              const active = state.panelTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  id={`panel-tab-${tab.id}`}
+                  aria-selected={active}
+                  aria-controls={`panel-${tab.id}`}
+                  onClick={() => dispatch({ type: 'SET_PANEL_TAB', tab: tab.id })}
+                  className={`border-b-2 px-3 py-2.5 text-xs font-extrabold uppercase tracking-wider transition-colors ${
+                    active ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+          <div className="p-5" role="tabpanel" id={`panel-${state.panelTab}`} aria-labelledby={`panel-tab-${state.panelTab}`}>
+            {state.panelTab === 'position' && (
+              <PositionPanel state={state} dispatch={dispatch} threshold={settings.confidenceThreshold} pieceSet={settings.pieceSet} />
+            )}
+            {state.panelTab === 'fen' && (
+              <FenPanel state={state} dispatch={dispatch} copied={copiedFen} onCopyFen={copyFen} />
+            )}
+            {state.panelTab === 'export' && (
+              <ExportPanel
+                fen={validation.fen}
+                valid={validation.valid}
+                platform={settings.defaultPlatform}
+                onPlatformChange={changePlatform}
+                copied={copiedFen}
+                onCopyFen={copyFen}
+                onOpen={openPlatform}
+              />
+            )}
+          </div>
+
+          {/* Solid Deep Pine Teal PLAY VS STOCKFISH block */}
+          <div className="flex flex-col gap-4 border-t border-line bg-pine p-6 text-pine-ink">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="display-title text-4xl text-accent">Play vs Stockfish</h2>
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-pine-ink/85">
+                You play
+                <div className="inline-flex rounded-full border border-pine-ink/35 p-0.5" role="group" aria-label="Your colour">
+                  {(['w', 'b'] as const).map((color) => (
                     <button
-                      key={tab.id}
+                      key={color}
                       type="button"
-                      role="tab"
-                      id={`panel-tab-${tab.id}`}
-                      aria-selected={active}
-                      aria-controls={`panel-${tab.id}`}
-                      onClick={() => dispatch({ type: 'SET_PANEL_TAB', tab: tab.id })}
-                      className={`rounded-t-lg px-3 py-2 text-sm font-bold transition-colors ${
-                        active ? 'bg-surface text-ink' : 'text-muted hover:text-ink'
+                      aria-pressed={state.playerColor === color}
+                      onClick={() => choosePlayerColor(color)}
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-bold transition-colors ${
+                        state.playerColor === color ? 'bg-accent text-accent-ink' : 'text-pine-ink/85 hover:text-pine-ink'
                       }`}
                     >
-                      {tab.label}
+                      {color === 'w' ? 'White' : 'Black'}
                     </button>
-                  );
-                })}
-              </div>
-              <div className="p-4" role="tabpanel" id={`panel-${state.panelTab}`} aria-labelledby={`panel-tab-${state.panelTab}`}>
-                {state.panelTab === 'position' && (
-                  <PositionPanel state={state} dispatch={dispatch} threshold={settings.confidenceThreshold} pieceSet={settings.pieceSet} />
-                )}
-                {state.panelTab === 'fen' && (
-                  <FenPanel state={state} dispatch={dispatch} copied={copiedFen} onCopyFen={copyFen} />
-                )}
-                {state.panelTab === 'export' && (
-                  <ExportPanel
-                    fen={validation.fen}
-                    valid={validation.valid}
-                    platform={settings.defaultPlatform}
-                    onPlatformChange={changePlatform}
-                    copied={copiedFen}
-                    onCopyFen={copyFen}
-                    onOpen={openPlatform}
-                  />
-                )}
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="card flex flex-col gap-3 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="label">Play against Stockfish</span>
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-muted">
-                  You play
-                  <div className="grid grid-cols-2 gap-0.5 rounded-lg bg-surface-2 p-0.5" role="group" aria-label="Your colour">
-                    {(['w', 'b'] as const).map((color) => (
-                      <button
-                        key={color}
-                        type="button"
-                        aria-pressed={state.playerColor === color}
-                        onClick={() => choosePlayerColor(color)}
-                        className={`rounded-md px-2 py-1 text-xs font-bold transition-colors ${
-                          state.playerColor === color ? 'bg-brand text-on-brand' : 'text-muted hover:text-ink'
-                        }`}
-                      >
-                        {color === 'w' ? 'White' : 'Black'}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
+            <p className="text-xs leading-relaxed text-pine-ink/90">
+              {validation.valid
+                ? `${DIFFICULTY_PRESETS[settings.difficulty].label} strength · the engine runs locally and is only downloaded when you start your first game.`
+                : `Fix ${validation.errors.length} problem${validation.errors.length === 1 ? '' : 's'} in the Position tab to unlock play and export.`}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                className="btn btn-accent w-full py-3 text-base"
+                className="btn btn-accent px-6 py-2.5 text-sm font-extrabold"
                 disabled={!validation.valid}
                 onClick={() => dispatch({ type: 'START_PLAY' })}
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
                 Play vs Stockfish
               </button>
-              <p className="text-xs leading-relaxed text-muted">
-                {validation.valid
-                  ? `${DIFFICULTY_PRESETS[settings.difficulty].label} strength · the engine runs locally and is only downloaded when you start your first game.`
-                  : `Fix ${validation.errors.length} problem${validation.errors.length === 1 ? '' : 's'} in the Position tab to unlock play and export.`}
-              </p>
             </div>
-          </aside>
-        </div>
+          </div>
+        </aside>
       </div>
     );
   };
 
   const renderPlaying = () => {
     if (!game) return null;
-    return (
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-tight">Play vs Stockfish</h1>
-            <p className="mt-0.5 text-xs text-muted">
-              {sourceLabel(state.capture)} · started from {game.startFen.split(' ')[0]?.slice(0, 24)}…
-            </p>
-          </div>
-          <span className="chip bg-surface-2 text-muted">
-            {DIFFICULTY_PRESETS[settings.difficulty].label} · local engine
-          </span>
-        </div>
+    const playTitle =
+      game.status !== 'playing'
+        ? game.status === 'checkmate'
+          ? 'Checkmate'
+          : game.status === 'stalemate'
+            ? 'Stalemate'
+            : 'Draw'
+        : playerTurn
+          ? 'Your move'
+          : 'Engine thinking';
 
-        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_27rem]">
-          <div className="flex min-w-0 flex-col gap-4">
-            <div className="relative mx-auto w-full max-w-[620px]">
+    return (
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_27rem]">
+        <div className="flex min-w-0 flex-col gap-5">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h1 className="display-title text-4xl text-pine sm:text-5xl">{playTitle}</h1>
+              <p className="mt-1 text-xs font-medium text-muted">
+                {sourceLabel(state.capture)} · started from {game.startFen.split(' ')[0]?.slice(0, 24)}…
+              </p>
+            </div>
+            <span className="chip bg-surface-2 text-ink">
+              {DIFFICULTY_PRESETS[settings.difficulty].label} · local engine
+            </span>
+          </div>
+
+          <div className="mx-auto flex w-full max-w-[650px] items-stretch gap-3">
+            <EvalBar score={engine.ui.score} flipped={state.flipped} />
+            <div className="bl-board-pine relative min-w-0 flex-1">
               <ChessBoard
                 board={gameBoard}
                 flipped={state.flipped}
@@ -947,12 +960,12 @@ export default function App() {
               />
               {promotion && (
                 <div
-                  className="absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-black/55 p-4 backdrop-blur-[2px]"
+                  className="absolute inset-0 z-10 flex items-center justify-center bg-black/60 p-4"
                   role="dialog"
                   aria-label="Choose a promotion piece"
                 >
-                  <div className="flex flex-col items-center gap-3 rounded-2xl bg-surface p-4 shadow-float">
-                    <p className="text-sm font-extrabold">Promote to</p>
+                  <div className="flex flex-col items-center gap-3 border-2 border-line-strong bg-surface p-5">
+                    <p className="display-title text-2xl text-pine">Promote to</p>
                     <div className="flex gap-1.5">
                       {(['q', 'r', 'b', 'n'] as const).map((type) => {
                         const piece = (state.playerColor === 'w' ? type.toUpperCase() : type) as PieceCode;
@@ -962,7 +975,7 @@ export default function App() {
                             type="button"
                             aria-label={PIECE_NAMES[piece]}
                             onClick={() => choosePromotion(type)}
-                            className="flex h-14 w-14 items-center justify-center rounded-xl border border-line-strong bg-surface-2 transition-colors hover:border-accent-strong hover:bg-accent/40"
+                            className="flex h-14 w-14 items-center justify-center border border-line-strong bg-surface-2 transition-colors hover:bg-accent"
                           >
                             <img src={pieceImages[piece]} alt="" className="h-12 w-12" draggable={false} aria-hidden="true" />
                           </button>
@@ -983,78 +996,78 @@ export default function App() {
                 </div>
               )}
             </div>
-
-            <div className="mx-auto flex w-full max-w-[620px] flex-wrap items-center gap-2">
-              <button
-                type="button"
-                className="btn btn-secondary"
-                disabled={game.moves.length === 0}
-                onClick={() => dispatch({ type: 'TAKEBACK', plies: takebackPlies })}
-              >
-                <Undo2 className="h-4 w-4" aria-hidden="true" />
-                Take back
-              </button>
-              <button type="button" className="btn btn-secondary" onClick={() => dispatch({ type: 'FLIP_VIEW' })}>
-                <FlipVertical2 className="h-4 w-4" aria-hidden="true" />
-                Flip board
-              </button>
-              <button
-                type="button"
-                className="btn btn-secondary"
-                disabled={!playerTurn || engine.hintLoading}
-                onClick={() => engine.requestHint()}
-              >
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
-                {engine.hintLoading ? 'Thinking…' : 'Hint'}
-              </button>
-              <span className="ml-auto text-xs font-semibold text-muted">
-                You are {state.playerColor === 'w' ? 'White' : 'Black'}
-                {engineTurn ? ' · engine to move' : ''}
-              </span>
-            </div>
           </div>
 
-          <PlayPanel
-            state={state}
-            dispatch={dispatch}
-            engine={engine}
-            difficulty={settings.difficulty}
-            onDifficultyChange={(difficulty) => update({ difficulty })}
-            pgnCopied={pgnCopied}
-            onCopyPgn={copyPgn}
-          />
+          <div className="mx-auto flex w-full max-w-[650px] flex-wrap items-center gap-2.5 pl-10 sm:pl-11">
+            <button
+              type="button"
+              className="btn btn-accent"
+              disabled={!playerTurn || engine.hintLoading}
+              onClick={() => engine.requestHint()}
+            >
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              {engine.hintLoading ? 'Thinking…' : 'Hint'}
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              disabled={game.moves.length === 0}
+              onClick={() => dispatch({ type: 'TAKEBACK', plies: takebackPlies })}
+            >
+              <Undo2 className="h-4 w-4" aria-hidden="true" />
+              Take back
+            </button>
+            <button type="button" className="btn btn-secondary" onClick={() => dispatch({ type: 'FLIP_VIEW' })}>
+              <FlipVertical2 className="h-4 w-4" aria-hidden="true" />
+              Flip board
+            </button>
+            <span className="ml-auto text-xs font-bold text-muted">
+              You are {state.playerColor === 'w' ? 'White' : 'Black'}
+              {engineTurn ? ' · engine to move' : ''}
+            </span>
+          </div>
         </div>
+
+        <PlayPanel
+          state={state}
+          dispatch={dispatch}
+          engine={engine}
+          difficulty={settings.difficulty}
+          onDifficultyChange={(difficulty) => update({ difficulty })}
+          pgnCopied={pgnCopied}
+          onCopyPgn={copyPgn}
+        />
       </div>
     );
   };
 
   const stageChip =
     state.stage === 'review' ? (
-      <span className="chip bg-surface-2 text-muted">
-        <ScanSearch className="h-3.5 w-3.5" aria-hidden="true" />
+      <span className="chip bg-surface-2 text-ink">
+        <ScanSearch className="h-3.5 w-3.5 text-pine" aria-hidden="true" />
         Review
       </span>
     ) : state.stage === 'playing' ? (
-      <span className="chip bg-accent text-accent-ink">
+      <span className="chip bg-kelly text-kelly-ink">
         <Play className="h-3 w-3" aria-hidden="true" />
         Playing
       </span>
     ) : state.stage === 'detecting' ? (
-      <span className="chip bg-surface-2 text-muted">Reading…</span>
+      <span className="chip bg-lilac-soft text-ink">Reading…</span>
     ) : null;
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-page text-ink">
       <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={onFileInput} aria-hidden="true" tabIndex={-1} />
-      <header className="sticky top-0 z-30 border-b border-line bg-page/85 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-line bg-page">
         <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center gap-3 px-4 sm:px-6">
-          <img src={assetUrl('icons/logo.svg')} alt="" className="h-9 w-9 rounded-xl shadow-sm" aria-hidden="true" />
-          <div className="leading-tight">
-            <p className="text-[15px] font-extrabold tracking-tight">BoardLens</p>
-            <p className="text-[11px] font-semibold text-muted">Any board, playable.</p>
+          <BrandMark className="h-9 w-9" />
+          <div className="flex items-baseline gap-2.5 leading-tight">
+            <p className="display-title text-2xl tracking-wide text-ink">BoardLens</p>
+            <p className="hidden text-xs font-semibold text-muted sm:block">Any board, playable.</p>
           </div>
+          {stageChip && <div className="ml-2">{stageChip}</div>}
           <div className="ml-auto flex items-center gap-2">
-            {stageChip}
             <select
               aria-label="Piece set"
               title="Piece style"
@@ -1082,17 +1095,17 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-5 sm:px-6 sm:py-6">
+      <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {state.stage === 'idle' && renderIdle()}
         {state.stage === 'detecting' && renderDetecting()}
         {state.stage === 'review' && renderReview()}
         {state.stage === 'playing' && renderPlaying()}
       </main>
 
-      <footer className="border-t border-line">
+      <footer className="border-t border-line bg-page">
         <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-2 px-4 py-3 text-[11px] text-muted sm:px-6">
           <span className="inline-flex items-center gap-1.5">
-            <Lock className="h-3 w-3" aria-hidden="true" />
+            <Lock className="h-3 w-3 text-pine" aria-hidden="true" />
             Images, recognition and engine analysis stay on this device.
           </span>
           <span>BoardLens 0.1.0 · Stockfish 19 (GPLv3) · ChessTal classifier (MIT)</span>
