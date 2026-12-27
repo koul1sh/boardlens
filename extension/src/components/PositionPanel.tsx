@@ -245,7 +245,7 @@ export function PositionPanel({ state, dispatch, threshold, pieceSet = 'cburnett
 
           <p className="flex gap-1.5 bg-surface-2 px-3 py-2 text-[11px] leading-relaxed text-muted">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-pine" aria-hidden="true" />
-            A still image cannot show the side to move, castling rights, en passant or clocks. BoardLens starts with White to
+            A still image cannot show the side to move, castling rights, en passant or clocks. Premove starts with White to
             move, castling inferred from king/rook squares, no en passant, and clocks at 0 / 1 — adjust them if you know the game
             state.
           </p>

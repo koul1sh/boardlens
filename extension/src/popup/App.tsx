@@ -158,7 +158,7 @@ export default function App() {
       window.close();
     } catch (caught) {
       if (!alive.current) return;
-      setError(errorText(caught, 'BoardLens cannot read this page. Try a regular website or upload an image instead.'));
+      setError(errorText(caught, 'Premove cannot read this page. Try a regular website or upload an image instead.'));
       setBusy(null);
     }
   }, []);
@@ -190,7 +190,7 @@ export default function App() {
       <header className="flex items-center justify-between gap-2 px-5 pt-4 pb-2">
         <div className="flex items-center gap-2.5">
           <BrandMark className="h-8 w-8" />
-          <span className="display-title text-xl tracking-wide text-ink">BoardLens</span>
+          <span className="display-title text-xl tracking-wide text-ink">Premove</span>
         </div>
         <div className="flex items-center gap-1">
           <button

@@ -11,7 +11,7 @@ Upload artefact: **`artifacts/boardlens-0.1.0.zip`** (rebuild with `npm run buil
 ### Name (max 75 chars)
 
 ```
-BoardLens — Any board, playable
+Premove — Any board, playable
 ```
 
 ### Summary (max 132 chars)
@@ -23,9 +23,9 @@ Extract a chess position from any image, video or webpage, correct it, and play 
 ### Detailed description
 
 ```
-BoardLens turns any chess position you can see into a position you can play.
+Premove turns any chess position you can see into a position you can play.
 
-Capture a diagram, screenshot, paused video frame or webpage board — BoardLens detects the board, reads every square with an on-device neural network, and hands you an editable board. Fix anything it got wrong, then play Stockfish locally or open the exact position on Lichess or Chess.com.
+Capture a diagram, screenshot, paused video frame or webpage board — Premove detects the board, reads every square with an on-device neural network, and hands you an editable board. Fix anything it got wrong, then play Stockfish locally or open the exact position on Lichess or Chess.com.
 
 CAPTURE FROM ANYWHERE
 • Screenshot the visible tab
@@ -55,7 +55,7 @@ Switch between three bundled piece sets (Cburnett default, Chessnut, Merida) fro
 BUILT PRIVATELY
 • No analytics, no telemetry, no remote code, no remote fonts.
 • Images are processed on your device and stay in session storage until the browser closes.
-• No host permissions and no always-on content scripts — BoardLens only touches a page when you click one of its capture buttons.
+• No host permissions and no always-on content scripts — Premove only touches a page when you click one of its capture buttons.
 ```
 
 ### Category
@@ -65,13 +65,13 @@ BUILT PRIVATELY
 ### Single-purpose statement (required — paste into *Privacy practices → Single purpose*)
 
 ```
-BoardLens has a single purpose: to turn a chess position shown in an image, screenshot, video frame or webpage into a playable chess position. It captures or accepts an image, reads the board locally on the user's device, lets the user review and correct the recognized position, and then either plays that position against the bundled Stockfish engine or opens the exact position in the user's chosen analysis site (Lichess or Chess.com).
+Premove has a single purpose: to turn a chess position shown in an image, screenshot, video frame or webpage into a playable chess position. It captures or accepts an image, reads the board locally on the user's device, lets the user review and correct the recognized position, and then either plays that position against the bundled Stockfish engine or opens the exact position in the user's chosen analysis site (Lichess or Chess.com).
 ```
 
 Shorter variant if the field is tight:
 
 ```
-BoardLens has one purpose: to extract a chess position from an image, screenshot, video frame or webpage, let the user review and correct it, and make it playable against the local Stockfish engine or on Lichess/Chess.com.
+Premove has one purpose: to extract a chess position from an image, screenshot, video frame or webpage, let the user review and correct it, and make it playable against the local Stockfish engine or on Lichess/Chess.com.
 ```
 
 ### Screenshot captions (1280×800 PNG, in `store/screenshots/`)
@@ -132,7 +132,7 @@ which remains the authoritative source — update both together.
 
 | Permission | Justification (paste into dashboard) |
 | --- | --- |
-| `activeTab` | Grants temporary access to the current tab only after the user clicks the BoardLens toolbar icon or one of its capture buttons. Used to take a screenshot of the visible tab (`chrome.tabs.captureVisibleTab`) and to inject the temporary picker overlay. Nothing is accessed on other tabs or before a user action. |
+| `activeTab` | Grants temporary access to the current tab only after the user clicks the Premove toolbar icon or one of its capture buttons. Used to take a screenshot of the visible tab (`chrome.tabs.captureVisibleTab`) and to inject the temporary picker overlay. Nothing is accessed on other tabs or before a user action. |
 | `scripting` | Injects the temporary picker/region-selection script (`content.js`) into the active tab only when the user clicks "Pick board" or "Select region". The script reports DOM element rectangles and labels and draws an overlay; it never reads page pixels and is removed when the selection finishes or is cancelled. |
 | `tabs` | Used to identify the active tab the user chose to capture, to read its URL/title as the capture label, to open/focus the extension's own workspace tab, and to open the Lichess/Chess.com analysis page the user explicitly requested. Browsing history is not read or stored. |
 | `storage` | Stores up to three recent captures in `chrome.storage.session` (in-memory, cleared when the browser closes) and the user's settings (theme, piece set, engine difficulty, preferred colour, thresholds, default export platform) in `chrome.storage.local`. Local only. |

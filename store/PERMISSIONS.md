@@ -1,4 +1,4 @@
-# BoardLens — permission inventory & Chrome Web Store justifications
+# Premove — permission inventory & Chrome Web Store justifications
 
 Generated from `extension/public/manifest.json` (version `0.1.0`) and cross-checked against every
 `chrome.*` API call under `extension/src/`.
@@ -24,9 +24,9 @@ Generated from `extension/public/manifest.json` (version `0.1.0`) and cross-chec
 
 ## 2. Permission summary (paste-ready)
 
-| Permission | Why BoardLens needs it | Trigger | Data touched |
+| Permission | Why Premove needs it | Trigger | Data touched |
 | --- | --- | --- | --- |
-| `activeTab` | Take a screenshot of the tab the user chose to capture and inject the temporary picker overlay into it | Only after the user clicks the BoardLens toolbar icon and a capture button (*Capture visible tab*, *Pick board*, *Select region*) | Visible tab pixels (screenshot), current tab URL/title as a capture label |
+| `activeTab` | Take a screenshot of the tab the user chose to capture and inject the temporary picker overlay into it | Only after the user clicks the Premove toolbar icon and a capture button (*Capture visible tab*, *Pick board*, *Select region*) | Visible tab pixels (screenshot), current tab URL/title as a capture label |
 | `scripting` | Inject the on-demand picker/region-selection script (`content.js`) into the active tab | Only when the user clicks *Pick board* or *Select region* | DOM geometry (element rectangles, labels, element URL/title) and an overlay; **no page pixels read by the script** |
 | `storage` | Keep up to 3 recent captures in `chrome.storage.session` and user preferences in `chrome.storage.local` | Every capture and every settings change | Captured image data URL, width/height, source label/URL/title, timestamp; theme, thresholds, piece set, engine difficulty, colour, default platform |
 | `tabs` | Identify the tab the user is capturing, read its URL/title for the capture label, find/focus the extension's own workspace tab, and open the workspace or the analysis page the user requested | Popup open, capture, workspace open, *Open in Lichess/Chess.com* | Active tab id/URL/title; extension tab URL; no browsing-history access |
@@ -42,7 +42,7 @@ Every `chrome.*` call in the shipped extension, by file:
 | `chrome.scripting.executeScript({ target: { tabId }, files: ['content.js'] })` | `extension/src/background/index.ts` | `scripting` + `activeTab` | Inject the picker/region overlay into the active tab on demand |
 | `chrome.tabs.sendMessage(tabId, message)` | `extension/src/background/index.ts` | `tabs` | Start the injected picker (`BOARDLENS_START_PICKER`) |
 | `chrome.tabs.get(tabId)` | `extension/src/background/index.ts` | `tabs` | Resolve `windowId`, `url`, `title` of the tab being captured |
-| `chrome.tabs.query({ url: chrome-extension://…/workspace.html* })` | `extension/src/background/index.ts` | `tabs` | Reuse an already-open BoardLens workspace tab instead of opening duplicates |
+| `chrome.tabs.query({ url: chrome-extension://…/workspace.html* })` | `extension/src/background/index.ts` | `tabs` | Reuse an already-open Premove workspace tab instead of opening duplicates |
 | `chrome.tabs.update(tabId, { active: true })` + `chrome.windows.update(windowId, { focused: true })` | `extension/src/background/index.ts` | `tabs` (windows focus needs no extra permission) | Bring the existing workspace tab/window to the front |
 | `chrome.tabs.create({ url })` | `extension/src/background/index.ts`, `extension/src/popup/App.tsx` | `tabs` | Open `workspace.html`; open the Lichess/Chess.com analysis URL only on user click |
 | `chrome.tabs.query({ active: true, currentWindow: true })` | `extension/src/popup/App.tsx` | `activeTab`/`tabs` | Get the active tab id from the popup |
@@ -68,7 +68,7 @@ they are read by the bundled vision worker and the chess engine inside the exten
 
 ## 5. Why no host permissions or content scripts
 
-- **No host permissions.** BoardLens never needs standing access to any site. Capture happens only via
+- **No host permissions.** Premove never needs standing access to any site. Capture happens only via
   `activeTab`, which Chrome grants for the current tab after the user clicks the extension icon and a
   capture button. Page access ends when the tab navigates or the user closes it.
 - **No declared `content_scripts`.** The manifest has none, so nothing runs on any page at load time.
@@ -88,14 +88,14 @@ they are read by the bundled vision worker and the chess engine inside the exten
 **Single purpose** (field: *Privacy practices → Single purpose*)
 
 ```
-BoardLens has a single purpose: to turn a chess position shown in an image, screenshot, video frame or webpage into a playable chess position. It captures or accepts an image, reads the board locally on the user's device, lets the user review and correct the recognized position, and then either plays that position against the bundled Stockfish engine or opens the exact position in the user's chosen analysis site (Lichess or Chess.com).
+Premove has a single purpose: to turn a chess position shown in an image, screenshot, video frame or webpage into a playable chess position. It captures or accepts an image, reads the board locally on the user's device, lets the user review and correct the recognized position, and then either plays that position against the bundled Stockfish engine or opens the exact position in the user's chosen analysis site (Lichess or Chess.com).
 ```
 
 **Permission justification fields — copy/paste verbatim**
 
 `activeTab`
 ```
-Grants temporary access to the current tab only after the user clicks the BoardLens toolbar icon and a capture button. Used to screenshot the visible tab (chrome.tabs.captureVisibleTab) and to inject the temporary picker overlay. Nothing is accessed on other tabs or before an explicit user action.
+Grants temporary access to the current tab only after the user clicks the Premove toolbar icon and a capture button. Used to screenshot the visible tab (chrome.tabs.captureVisibleTab) and to inject the temporary picker overlay. Nothing is accessed on other tabs or before an explicit user action.
 ```
 
 `scripting`
