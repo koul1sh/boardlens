@@ -208,6 +208,52 @@ describe('ChessBoard', () => {
     expect(svg!.querySelectorAll('line')).toHaveLength(2);
     expect(svg!.querySelectorAll('polygon')).toHaveLength(2);
   });
+
+  it('supports pointer drag-and-drop onto a target square and off-board', () => {
+    const onDragStart = vi.fn();
+    const onDrop = vi.fn();
+    const { container } = render(
+      <ChessBoard board={board} interactive onPieceDragStart={onDragStart} onPieceDrop={onDrop} />,
+    );
+    const boardEl = container.querySelector('.bl-board') as HTMLElement;
+    vi.spyOn(boardEl, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      right: 400,
+      bottom: 400,
+      width: 400,
+      height: 400,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    // Drag e2 pawn (col 4, row 6 -> x=225, y=325) to e4 (col 4, row 4 -> x=225, y=225).
+    const e2 = screen.getByRole('button', { name: 'e2 White pawn' });
+    fireEvent.pointerDown(e2, { pointerId: 1, button: 0, clientX: 225, clientY: 325 });
+    fireEvent.pointerMove(window, { pointerId: 1, clientX: 225, clientY: 225 });
+    expect(onDragStart).toHaveBeenCalledWith(squareToIndex('e2'));
+    expect(container.querySelector('.bl-drag-ghost')).not.toBeNull();
+    fireEvent.pointerUp(window, { pointerId: 1, clientX: 225, clientY: 225 });
+    expect(onDrop).toHaveBeenLastCalledWith(squareToIndex('e2'), squareToIndex('e4'));
+    expect(container.querySelector('.bl-drag-ghost')).toBeNull();
+
+    // Dragging off-board reports null destination.
+    fireEvent.pointerDown(e2, { pointerId: 2, button: 0, clientX: 225, clientY: 325 });
+    fireEvent.pointerMove(window, { pointerId: 2, clientX: -20, clientY: 225 });
+    fireEvent.pointerUp(window, { pointerId: 2, clientX: -20, clientY: 225 });
+    expect(onDrop).toHaveBeenLastCalledWith(squareToIndex('e2'), null);
+  });
+
+  it('applies a slide animation class when lastMove changes', () => {
+    const movedBoard = [...board];
+    movedBoard[squareToIndex('e4')] = 'P';
+    movedBoard[squareToIndex('e2')] = null;
+    const { container, rerender } = render(<ChessBoard board={board} />);
+    rerender(<ChessBoard board={movedBoard} lastMove={{ from: 'e2', to: 'e4' }} />);
+    const e4Piece = container.querySelector('[data-square="e4"] img.bl-piece');
+    expect(e4Piece?.className).toContain('is-sliding');
+  });
 });
 
 describe('PositionPanel', () => {
