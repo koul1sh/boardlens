@@ -83,6 +83,10 @@ const THEME_LABEL: Record<'system' | 'light' | 'dark', string> = {
   dark: 'Dark theme',
 };
 
+const IS_EXTENSION = typeof chrome !== 'undefined' && !!chrome.runtime?.id;
+const CAN_SCREEN_CAPTURE =
+  !IS_EXTENSION && typeof navigator !== 'undefined' && typeof navigator.mediaDevices?.getDisplayMedia === 'function';
+
 function errorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;
 }
@@ -223,6 +227,56 @@ export default function App() {
     },
     [handleFile],
   );
+
+  const captureScreen = useCallback(async () => {
+    if (!CAN_SCREEN_CAPTURE) return;
+    let stream: MediaStream | null = null;
+    try {
+      stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+      const video = document.createElement('video');
+      video.srcObject = stream;
+      video.muted = true;
+      video.playsInline = true;
+      await new Promise<void>((resolve, reject) => {
+        video.onloadedmetadata = () => resolve();
+        video.onerror = () => reject(new Error('Could not read the shared screen frame.'));
+      });
+      await video.play();
+      const width = video.videoWidth;
+      const height = video.videoHeight;
+      if (!width || !height) {
+        throw new Error('Could not read the shared screen frame.');
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        throw new Error('Could not prepare canvas for screen capture.');
+      }
+      ctx.drawImage(video, 0, 0, width, height);
+      const dataUrl = canvas.toDataURL('image/png');
+      const capture: PendingCapture = {
+        id: createCaptureId(),
+        dataUrl,
+        width,
+        height,
+        source: { kind: 'viewport', label: 'Screen capture' },
+        capturedAt: Date.now(),
+      };
+      await saveCapture(capture);
+      dispatch({ type: 'LOAD_CAPTURE', capture });
+    } catch (error) {
+      if (error instanceof DOMException && (error.name === 'NotAllowedError' || error.name === 'AbortError')) {
+        return;
+      }
+      dispatch({ type: 'DETECT_FAILED', error: errorMessage(error, 'Screen capture failed.') });
+    } finally {
+      if (stream) {
+        for (const track of stream.getTracks()) track.stop();
+      }
+    }
+  }, [dispatch]);
 
   useEffect(() => {
     const onPaste = (event: ClipboardEvent) => {
@@ -514,6 +568,12 @@ export default function App() {
                   <ImagePlus className="h-4 w-4" aria-hidden="true" />
                   Choose an image
                 </button>
+                {CAN_SCREEN_CAPTURE && (
+                  <button type="button" className="btn btn-kelly" onClick={() => void captureScreen()}>
+                    <Monitor className="h-4 w-4" aria-hidden="true" />
+                    Capture screen
+                  </button>
+                )}
                 {capture && (
                   <button type="button" className="btn btn-secondary" onClick={() => dispatch({ type: 'RETRY_DETECTION' })}>
                     <RefreshCw className="h-4 w-4" aria-hidden="true" />
@@ -551,8 +611,9 @@ export default function App() {
                     {capture.width} × {capture.height} px · {captureKindLabel(capture.source.kind)}
                   </p>
                   <p className="mt-1 text-xs text-muted">
-                    If the board is only part of this image, crop tighter (or use “Select region” from the toolbar popup) and try
-                    again.
+                    {IS_EXTENSION
+                      ? 'If the board is only part of this image, crop tighter (or use “Select region” from the toolbar popup) and try again.'
+                      : 'If the board is only part of this image, crop tighter around the chessboard and try again.'}
                   </p>
                 </div>
               </div>
@@ -563,11 +624,12 @@ export default function App() {
             <div className="bg-pine p-6 text-pine-ink">
               <h2 className="display-title flex items-center gap-2 text-2xl text-accent">
                 <ScanSearch className="h-5 w-5 shrink-0" aria-hidden="true" />
-                Capture straight from a page
+                {IS_EXTENSION ? 'Capture straight from a page' : '1-click YouTube capture'}
               </h2>
               <p className="mt-2.5 text-xs leading-relaxed text-pine-ink/90">
-                Open the Premove toolbar popup on a YouTube video, an online game or an article. Capture the visible tab, pick a
-                board on the page, or drag a region — it opens here automatically.
+                {IS_EXTENSION
+                  ? 'Open the Premove toolbar popup on a YouTube video, an online game or an article. Capture the visible tab, pick a board on the page, or drag a region — it opens here automatically.'
+                  : 'Use Capture screen, paste a screenshot, or drop any image right here. Want 1-click board picking directly on paused YouTube videos? Install the free Premove Chrome extension.'}
               </p>
             </div>
             <div className="border-t border-line bg-lilac p-6 text-lilac-ink">
@@ -576,8 +638,9 @@ export default function App() {
                 Private by design
               </h2>
               <p className="mt-2.5 text-xs font-medium leading-relaxed text-lilac-ink/85">
-                Recognition, editing and the Stockfish engine all run inside this extension. Images never leave your browser, and
-                nothing is sent anywhere until you open a Lichess or Chess.com link yourself.
+                {IS_EXTENSION
+                  ? 'Recognition, editing and the Stockfish engine all run inside this extension. Images never leave your browser, and nothing is sent anywhere until you open a Lichess or Chess.com link yourself.'
+                  : 'Recognition, editing and the Stockfish engine all run inside your browser. Images never leave your device, and nothing is sent anywhere until you open a Lichess or Chess.com link yourself.'}
               </p>
             </div>
             <div className="flex-1 border-t border-line bg-surface p-6">
@@ -1154,7 +1217,17 @@ export default function App() {
             <Lock className="h-3 w-3 text-pine" aria-hidden="true" />
             Images, recognition and engine analysis stay on this device.
           </span>
-          <span>Premove 0.2.0 · Stockfish 19 (GPLv3) · ChessTal classifier (MIT)</span>
+          <span className="inline-flex flex-wrap items-center gap-2">
+            <span>Premove 0.2.0 · Stockfish 19 (GPLv3) · ChessTal classifier (MIT)</span>
+            {!IS_EXTENSION && (
+              <>
+                <span aria-hidden="true">·</span>
+                <a href="privacy.html" className="underline underline-offset-2 hover:text-ink">
+                  Privacy
+                </a>
+              </>
+            )}
+          </span>
         </div>
       </footer>
     </div>
