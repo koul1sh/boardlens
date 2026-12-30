@@ -8,6 +8,9 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run build:pages && npm run build:scripts && npm run verify:bundle",
+    "build:web": "node scripts/build-web.mjs",
+    "start": "node scripts/serve-web.mjs",
+    "preview:web": "vite preview --config vite.web.config.ts",
     "build:pages": "vite build",
     "build:scripts": "node scripts/build-scripts.mjs",
     "verify:bundle": "node scripts/verify-bundle.mjs",
