@@ -1196,11 +1196,10 @@ export default function App() {
                 href={CHROME_EXTENSION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-accent btn-sm"
+                className="btn btn-accent btn-sm hidden md:inline-flex"
                 title="Install the free Premove Chrome extension"
               >
-                <span className="hidden sm:inline">Chrome Extension</span>
-                <span className="sm:hidden">Extension</span>
+                Chrome Extension
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             )}
