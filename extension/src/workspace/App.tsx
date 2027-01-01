@@ -4,6 +4,7 @@ import {
   Check,
   Copy,
   Eraser,
+  ExternalLink,
   FlipVertical2,
   ImagePlus,
   Info,
@@ -86,6 +87,8 @@ const THEME_LABEL: Record<'system' | 'light' | 'dark', string> = {
 const IS_EXTENSION = typeof chrome !== 'undefined' && !!chrome.runtime?.id;
 const CAN_SCREEN_CAPTURE =
   !IS_EXTENSION && typeof navigator !== 'undefined' && typeof navigator.mediaDevices?.getDisplayMedia === 'function';
+const CHROME_EXTENSION_URL =
+  'https://chromewebstore.google.com/detail/premove-%E2%80%94-any-board-playa/mgehaciohhplfeeehddjhpbmememkkgl';
 
 function errorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;
@@ -631,6 +634,17 @@ export default function App() {
                   ? 'Open the Premove toolbar popup on a YouTube video, an online game or an article. Capture the visible tab, pick a board on the page, or drag a region — it opens here automatically.'
                   : 'Use Capture screen, paste a screenshot, or drop any image right here. Want 1-click board picking directly on paused YouTube videos? Install the free Premove Chrome extension.'}
               </p>
+              {!IS_EXTENSION && (
+                <a
+                  href={CHROME_EXTENSION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-accent btn-sm mt-4 inline-flex"
+                >
+                  Add to Chrome — Free
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
             </div>
             <div className="border-t border-line bg-lilac p-6 text-lilac-ink">
               <h2 className="display-title flex items-center gap-2 text-2xl text-cobalt">
@@ -1177,6 +1191,19 @@ export default function App() {
           </div>
           {stageChip && <div className="ml-2">{stageChip}</div>}
           <div className="ml-auto flex items-center gap-2">
+            {!IS_EXTENSION && (
+              <a
+                href={CHROME_EXTENSION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-accent btn-sm"
+                title="Install the free Premove Chrome extension"
+              >
+                <span className="hidden sm:inline">Chrome Extension</span>
+                <span className="sm:hidden">Extension</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
             <select
               aria-label="Piece set"
               title="Piece style"
@@ -1221,6 +1248,15 @@ export default function App() {
             <span>Premove 0.2.0 · Stockfish 19 (GPLv3) · ChessTal classifier (MIT)</span>
             {!IS_EXTENSION && (
               <>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={CHROME_EXTENSION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-ink"
+                >
+                  Chrome Extension
+                </a>
                 <span aria-hidden="true">·</span>
                 <a href="privacy.html" className="underline underline-offset-2 hover:text-ink">
                   Privacy
