@@ -1191,18 +1191,6 @@ export default function App() {
           </div>
           {stageChip && <div className="ml-2">{stageChip}</div>}
           <div className="ml-auto flex items-center gap-2">
-            {!IS_EXTENSION && (
-              <a
-                href={CHROME_EXTENSION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-accent btn-sm hidden md:inline-flex"
-                title="Install the free Premove Chrome extension"
-              >
-                Chrome Extension
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            )}
             <select
               aria-label="Piece set"
               title="Piece style"
@@ -1229,6 +1217,28 @@ export default function App() {
           </div>
         </div>
       </header>
+
+      {!IS_EXTENSION && (
+        <div className="border-b border-line bg-pine text-pine-ink">
+          <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 text-xs sm:px-6">
+            <span className="inline-flex items-center gap-2 font-semibold">
+              <ScanSearch className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+              <span className="hidden sm:inline">Watching chess on YouTube? Pick any board in 1 click with the Chrome extension.</span>
+              <span className="sm:hidden">1-click YouTube board picker</span>
+            </span>
+            <a
+              href={CHROME_EXTENSION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-accent btn-sm"
+            >
+              <span className="hidden sm:inline">Add to Chrome — Free</span>
+              <span className="sm:hidden">Add to Chrome</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      )}
 
       <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {state.stage === 'idle' && renderIdle()}
